@@ -3068,5 +3068,599 @@
       </div>
     </div>
   </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.546.0/dist/umd/lucide.min.js"></script>
+  <script>
+    (function () {
+      'use strict';
+
+      var scenarios = [
+        {
+          id: 'math',
+          tabLabel: '📐 Math (Quadratic Formula)',
+          subject: 'Mathematics',
+          studentName: 'Ayesha Siddiqui',
+          studentCity: 'Islamabad',
+          chapter: 'Ch 1: Quadratic Equations • Ex 1.2',
+          board: 'FBISE Federal Board • Class 10',
+          langName: 'English',
+          langCode: 'en',
+          modeBadge: 'Step-by-Step Solver',
+          question: 'Solve the equation 2x² + 5x - 3 = 0 using the quadratic formula.',
+          steps: [
+            'Compare with standard form ax² + bx + c = 0: a = 2, b = 5, c = -3',
+            'Quadratic formula: x = [-b ± √(b² - 4ac)] / (2a)',
+            'Substitute values: x = [-5 ± √(5² - 4(2)(-3))] / (2 × 2)',
+            'Evaluate discriminant: b² - 4ac = 25 - (-24) = 25 + 24 = 49',
+            'Take square root: x = (-5 ± √49) / 4 = (-5 ± 7) / 4',
+            'First root: x₁ = (-5 + 7) / 4 = 2 / 4 = 1/2',
+            'Second root: x₂ = (-5 - 7) / 4 = -12 / 4 = -3'
+          ],
+          finalAnswer: 'Solution Set = { 1/2, -3 }',
+          simplerExplain: 'Think of the quadratic formula like a universal key: identify a, b, and c from ax² + bx + c = 0, substitute them into x = [-b ± √(b² - 4ac)] / (2a), simplify the square root, and you get both exact answers!',
+          quizQuestion: 'Quick Test: For equation x² - 4x + 3 = 0, what are the coefficients a, b, and c?',
+          pastPaperNote: 'FBISE 2023 Annual Exam (Section B): A similar 4-mark numerical appeared with coefficients 3x² + 7x - 6 = 0.'
+        },
+        {
+          id: 'physics_ps',
+          tabLabel: '⚡ Physics (پښتو / Pashto)',
+          subject: 'Physics',
+          studentName: 'Sardar Wali Khan',
+          studentCity: 'Peshawar',
+          chapter: 'څپرکی ۳: حرکت او قوه (Dynamics)',
+          board: 'BISE Peshawar (KPK) • Class 9',
+          langName: 'پښتو (Pashto)',
+          langCode: 'ps',
+          modeBadge: 'مفهومي وضاحت',
+          question: 'د نیوټن د حرکت دویم قانون او ریاضیاتي فورمول څه دی؟',
+          steps: [
+            'د نیوټن د حرکت دویم قانون وایي کله چې پر یو جسم باندې غیر متوازنه قوه عمل وکړي، نو په هغې کې اسیلریشن (شتاب) پیدا کیږي.',
+            'دا اسیلریشن په مستقیم ډول د عمل کوونکې قوې سره متناسب او د جسم د کمیت (ماس) سره معکوس متناسب دی.',
+            'ریاضیاتي فورمول: F = m × a',
+            'دلته F قوه په نیوټن (N)، m ماس په کیلوګرام (kg)، او a شتاب په m/s² دی.'
+          ],
+          finalAnswer: 'F = m × a (د قوې واحد نیوټن N دی)',
+          simplerExplain: 'لنډ وضاحت: هر څومره چې پر یو درانده جسم ډېره قوه ولګوئ، هغومره ژر سرعت اخلي. فورمول: قوه = ماس × شتاب.',
+          quizQuestion: 'پوښتنه: که ماس m = 5 kg او شتاب a = 2 m/s² وي، نو قوه F څومره ده؟ (ځواب: ۱۰ نیوټن)',
+          pastPaperNote: 'د پېښور بورډ کلنۍ امتحان: دا پوښتنه په لنډو پوښتنو (Short Questions) کې ۴ نمرې لري.'
+        },
+        {
+          id: 'chem_ur',
+          tabLabel: '🧪 Chemistry (اردو / Urdu)',
+          subject: 'Chemistry',
+          studentName: 'Muhammad Hamza',
+          studentCity: 'Lahore',
+          chapter: 'باب نمبر ۴: کیمیائی بانڈنگ (Chemical Bonding)',
+          board: 'BISE Lahore (Punjab) • Class 10',
+          langName: 'اردو (Urdu)',
+          langCode: 'ur',
+          modeBadge: 'بورڈ امتحان کی تیاری',
+          question: 'کوویلینٹ اور آئیونک بانڈ کے درمیان بنیادی فرق واضح کریں۔',
+          steps: [
+            'آئیونک بانڈ ایک ایٹم سے دوسرے ایٹم میں الیکٹرانز کے مکمل تبادلے (Transfer of Electrons) سے بنتا ہے، جیسے NaCl۔',
+            'کوویلینٹ بانڈ دو ایٹمز کے درمیان الیکٹرانز کے باہمی اشتراک (Mutual Sharing) سے وجود میں آتا ہے، جیسے H2O یا CH4۔',
+            'آئیونک مرکبات عام طور پر ٹھوس کرسٹلائن ہوتے ہیں اور ان کے میلٹنگ اور بوائلنگ پوائنٹس بہت زیادہ ہوتے ہیں۔',
+            'کوویلینٹ مرکبات زیادہ تر مائع یا گیس کی حالت میں پائے جاتے ہیں اور ان کے بوائلنگ پوائنٹس نسبتاً کم ہوتے ہیں۔'
+          ],
+          finalAnswer: 'آئیونک = الیکٹرانز کا مکمل تبادلہ | کوویلینٹ = باہمی اشتراک',
+          simplerExplain: 'آسان الفاظ میں: آئیونک میں ایک ایٹم الیکٹران دیتا ہے اور دوسرا لیتا ہے۔ کوویلینٹ میں دونوں ایٹمز مل کر الیکٹران شیئر کرتے ہیں۔',
+          quizQuestion: 'ٹیسٹ: کیا ٹیبل سالٹ (NaCl) آئیونک کمپاؤنڈ ہے یا کوویلینٹ؟ (جواب: آئیونک)',
+          pastPaperNote: 'پنجاب ٹیکسٹ بک بورڈ: یہ سوال 2022 اور 2023 کے فائنل بورڈ پرچے کے سیکشن B میں لانگ کوسچن کا حصہ تھا۔'
+        },
+        {
+          id: 'bio_hints',
+          tabLabel: '🧬 Biology (Guiding Hints)',
+          subject: 'Biology',
+          studentName: 'Zainab Fatima',
+          studentCity: 'Karachi',
+          chapter: 'Chapter 5: Cell Cycle & Mitosis',
+          board: 'BIEK Karachi (Sindh Board) • Class 11',
+          langName: 'English',
+          langCode: 'en',
+          modeBadge: 'Guiding Hints Mode',
+          question: 'What are the 4 main stages of Mitosis in eukaryotic cell division?',
+          steps: [
+            '📌 Stage 1 (Prophase): Chromatin condenses into visible chromosomes; nuclear membrane dissolves; spindle fibers assemble.',
+            '📌 Stage 2 (Metaphase): Chromosomes align single file along the cell equatorial plane (metaphase plate).',
+            '📌 Stage 3 (Anaphase): Centromeres split; sister chromatids are pulled to opposite centrosome poles.',
+            '📌 Stage 4 (Telophase): Nuclear envelopes re-form around separate genomes; cytokinesis completes 2 identical diploid cells.'
+          ],
+          finalAnswer: 'Order: Prophase → Metaphase → Anaphase → Telophase (PMAT)',
+          simplerExplain: 'Easy mnemonic memory trick: Remember PMAT — Prophase (Pack), Metaphase (Middle), Anaphase (Apart), Telophase (Two new cells)!',
+          quizQuestion: 'Quick Quiz: In which stage do chromosomes line up at the exact center of the cell?',
+          pastPaperNote: 'Karachi Board Past Paper 2023: Diagram question asking students to sketch Anaphase and label chromatids.'
+        },
+        {
+          id: 'cs_prep',
+          tabLabel: '💻 Computer Science (Logic & Code)',
+          subject: 'Computer Science',
+          studentName: 'Bilal Farooq',
+          studentCity: 'Rawalpindi',
+          chapter: 'Ch 4: Arrays & Logic Gates • Entry Test Prep',
+          board: 'Federal FBISE & Entry Test Prep (ECAT/NUST)',
+          langName: 'English & Urdu',
+          langCode: 'en',
+          modeBadge: 'Code & Entry Test Drill',
+          question: 'Write the C++ algorithm to find the largest number in an array of 5 integers.',
+          steps: [
+            'Initialize array: int arr[5] = {12, 45, 7, 89, 23};',
+            'Set initial candidate: int maxVal = arr[0];',
+            'Loop from index 1 to 4: if (arr[i] > maxVal), update maxVal = arr[i];',
+            'After the loop finishes, maxVal holds the largest integer value.'
+          ],
+          finalAnswer: 'Algorithm: maxVal = 89 (Time Complexity: O(N) linear scan)',
+          simplerExplain: 'Assume the first item is the biggest champion. Walk down the line; whenever you see a bigger number, they become the new champion!',
+          quizQuestion: 'Practice: What is the index of the first element in any C++ zero-indexed array? (Answer: 0)',
+          pastPaperNote: 'FBISE Practical & ECAT CS Paper: Array maximum and linear search questions appear regularly in entry tests.'
+        }
+      ];
+
+      var activeScenarioId = 'math';
+      var activeFollowUp = null;
+      var copied = false;
+      var isPlaying = false;
+
+      function $(sel, root) { return (root || document).querySelector(sel); }
+      function $$(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
+      function escapeHtml(value) {
+        return String(value)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+      function getScenario() {
+        return scenarios.find(function (s) { return s.id === activeScenarioId; }) || scenarios[0];
+      }
+      function refreshIcons() {
+        if (window.lucide && typeof window.lucide.createIcons === 'function') {
+          window.lucide.createIcons();
+        }
+      }
+
+      /* ---------- Theme ---------- */
+      function applyTheme(theme) {
+        var root = document.documentElement;
+        if (theme === 'dark') root.classList.add('dark');
+        else root.classList.remove('dark');
+      }
+      function initTheme() {
+        var saved = null;
+        try { saved = localStorage.getItem('theme'); } catch (e) {}
+        var initial = saved || (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        applyTheme(initial);
+        $$('.theme-toggle').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var next = document.documentElement.classList.contains('dark') ? 'light' : 'dark';
+            applyTheme(next);
+            try { localStorage.setItem('theme', next); } catch (e) {}
+          });
+        });
+      }
+      /* ---------- Header / drawer / dropdown ---------- */
+      function initNavigation() {
+        var header = $('#siteHeader');
+        var progress = $('#scrollProgress');
+        var onScroll = function () {
+          var doc = document.documentElement;
+          var top = doc.scrollTop || document.body.scrollTop;
+          var max = doc.scrollHeight - doc.clientHeight;
+          if (progress) progress.style.width = (max > 0 ? (top / max) * 100 : 0) + '%';
+          if (header) header.classList.toggle('scrolled', top > 8);
+        };
+        window.addEventListener('scroll', onScroll, { passive: true });
+        onScroll();
+
+        var drawer = $('#mobileDrawer');
+        var overlay = $('#drawerOverlay');
+        var openBtn = $('#menuOpen');
+        var closeBtn = $('#menuClose');
+        function openDrawer() {
+          if (!drawer) return;
+          drawer.classList.add('open');
+          overlay.classList.add('open');
+          drawer.setAttribute('aria-hidden', 'false');
+          if (openBtn) openBtn.setAttribute('aria-expanded', 'true');
+          document.body.style.overflow = 'hidden';
+          if (closeBtn) closeBtn.focus();
+        }
+        function closeDrawer() {
+          if (!drawer) return;
+          drawer.classList.remove('open');
+          overlay.classList.remove('open');
+          drawer.setAttribute('aria-hidden', 'true');
+          if (openBtn) openBtn.setAttribute('aria-expanded', 'false');
+          document.body.style.overflow = '';
+          if (openBtn) openBtn.focus();
+        }
+        if (openBtn) openBtn.addEventListener('click', openDrawer);
+        if (closeBtn) closeBtn.addEventListener('click', closeDrawer);
+        if (overlay) overlay.addEventListener('click', closeDrawer);
+        $$('[data-close-drawer]').forEach(function (el) {
+          el.addEventListener('click', closeDrawer);
+        });
+        window.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape') {
+            closeDrawer();
+            var dd = $('#subjectsDropdown');
+            if (dd) {
+              dd.classList.remove('open');
+              var trigger = $('.dropdown-trigger', dd);
+              if (trigger) trigger.setAttribute('aria-expanded', 'false');
+            }
+          }
+        });
+
+        var dropdown = $('#subjectsDropdown');
+        if (dropdown) {
+          var trigger = $('.dropdown-trigger', dropdown);
+          if (trigger) {
+            trigger.addEventListener('click', function (e) {
+              e.stopPropagation();
+              var isOpen = dropdown.classList.toggle('open');
+              trigger.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+            });
+          }
+          document.addEventListener('click', function (e) {
+            if (!dropdown.contains(e.target)) {
+              dropdown.classList.remove('open');
+              if (trigger) trigger.setAttribute('aria-expanded', 'false');
+            }
+          });
+        }
+
+        $$('a[href="#"]').forEach(function (link) {
+          link.addEventListener('click', function (e) { e.preventDefault(); });
+        });
+      }
+
+      /* ---------- Reveal on scroll ---------- */
+      function initReveal() {
+        var els = $$('.reveal');
+        if (!('IntersectionObserver' in window) || (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) {
+          els.forEach(function (el) { el.classList.add('visible'); });
+          return;
+        }
+        var observer = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+        els.forEach(function (el) { observer.observe(el); });
+      }
+
+      /* ---------- Metrics count-up ---------- */
+      function initMetrics() {
+        var values = $$('[data-count]');
+        if (!values.length) return;
+        if (!('IntersectionObserver' in window) || (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
+
+        function animate(el) {
+          var target = Number(el.getAttribute('data-count'));
+          var suffix = el.getAttribute('data-suffix') || '';
+          var start = null;
+          var duration = 1100;
+          function tick(now) {
+            if (!start) start = now;
+            var progress = Math.min((now - start) / duration, 1);
+            var eased = 1 - Math.pow(1 - progress, 3);
+            el.textContent = Math.round(eased * target) + suffix;
+            if (progress < 1) requestAnimationFrame(tick);
+          }
+          requestAnimationFrame(tick);
+        }
+
+        var observer = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              animate(entry.target);
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.4 });
+        values.forEach(function (el) { observer.observe(el); });
+      }
+
+      /* ---------- Demo ---------- */
+      function setVoiceUI(playing) {
+        isPlaying = playing;
+        var btn = $('#voiceBtn');
+        if (!btn) return;
+        btn.classList.toggle('playing', playing);
+        btn.innerHTML = playing
+          ? '<i data-lucide="volume-x"></i><span id="voiceLabel">Stop</span>'
+          : '<i data-lucide="volume-2"></i><span id="voiceLabel">Voice</span>';
+        btn.title = playing ? 'Stop Audio' : 'Listen to explanation';
+        refreshIcons();
+      }
+      function stopVoice() {
+        if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+        setVoiceUI(false);
+      }
+      function setCopyUI(done) {
+        copied = done;
+        var btn = $('#copyBtn');
+        if (!btn) return;
+        btn.innerHTML = done
+          ? '<i data-lucide="check-check"></i><span id="copyLabel">Copied!</span>'
+          : '<i data-lucide="copy"></i><span id="copyLabel">Copy Steps</span>';
+        refreshIcons();
+      }
+
+      function renderFollowUp() {
+        var wrap = $('#followupWrap');
+        var card = $('#followupCard');
+        $$('.tool-btn').forEach(function (btn) {
+          btn.classList.toggle('active', btn.getAttribute('data-followup') === activeFollowUp);
+        });
+        if (!activeFollowUp) {
+          if (wrap) wrap.classList.remove('open');
+          if (card) card.innerHTML = '';
+          return;
+        }
+        var sc = getScenario();
+        var title = '';
+        var body = '';
+        if (activeFollowUp === 'simpler') {
+          title = '<i data-lucide="lightbulb"></i>Conceptual Breakdown in Plain Terms:';
+          body = sc.simplerExplain;
+        } else if (activeFollowUp === 'quiz') {
+          title = '<i data-lucide="target"></i>Board Examination Practice Question:';
+          body = sc.quizQuestion;
+        } else if (activeFollowUp === 'pastPaper') {
+          title = '<i data-lucide="file-text"></i>Board Marking Scheme &amp; Past Paper Reference:';
+          body = sc.pastPaperNote;
+        }
+        if (card) {
+          var dirAttr = sc.langCode !== 'en' ? ' dir="rtl"' : '';
+          card.innerHTML = '<div class="followup-title">' + title + '</div><p' + dirAttr + '>' + escapeHtml(body) + '</p>';
+        }
+        if (wrap) wrap.classList.add('open');
+        refreshIcons();
+      }
+
+      function renderScenario() {
+        var sc = getScenario();
+        var tabs = $('#demoTabs');
+        if (tabs) {
+          tabs.innerHTML = scenarios.map(function (s) {
+            var active = s.id === activeScenarioId;
+            return '<button type="button" class="demo-tab' + (active ? ' active' : '') + '" role="tab" aria-selected="' + (active ? 'true' : 'false') + '" tabindex="' + (active ? '0' : '-1') + '" data-id="' + s.id + '">' +
+              '<span>' + escapeHtml(s.tabLabel) + '</span>' +
+              '<span class="lang-pill">' + escapeHtml(s.langCode.toUpperCase()) + '</span>' +
+              '</button>';
+          }).join('');
+          $$('.demo-tab', tabs).forEach(function (tab) {
+            tab.addEventListener('click', function () {
+              activeScenarioId = tab.getAttribute('data-id');
+              activeFollowUp = null;
+              stopVoice();
+              setCopyUI(false);
+              renderScenario();
+            });
+          });
+        }
+
+        var left = $('#demoContextLeft');
+        if (left) {
+          left.innerHTML = '<i data-lucide="graduation-cap"></i><span>' + escapeHtml(sc.board) + '</span><span class="context-dot">•</span><span class="context-chapter">' + escapeHtml(sc.chapter) + '</span>';
+        }
+        var right = $('#demoContextRight');
+        if (right) {
+          right.innerHTML = '<span class="pill-mode">' + escapeHtml(sc.modeBadge) + '</span><span class="pill-lang">' + escapeHtml(sc.langName) + '</span>';
+        }
+        var initial = $('#studentInitial');
+        if (initial) initial.textContent = sc.studentName.charAt(0);
+        var student = $('#studentName');
+        if (student) student.textContent = sc.studentName + ' (' + sc.studentCity + ')';
+        var question = $('#questionText');
+        if (question) {
+          question.textContent = sc.question;
+          var isRtl = sc.langCode !== 'en';
+          question.setAttribute('dir', isRtl ? 'rtl' : 'ltr');
+          if (isRtl) question.setAttribute('lang', sc.langCode);
+          else question.removeAttribute('lang');
+        }
+
+        var steps = $('#solutionSteps');
+        if (steps) {
+          var isRtlLang = sc.langCode !== 'en';
+          steps.innerHTML = sc.steps.map(function (step, i) {
+            return '<div class="step-item" style="animation-delay:' + (i * 55) + 'ms"' + (isRtlLang ? ' dir="rtl"' : '') + '>' + escapeHtml(step) + '</div>';
+          }).join('');
+        }
+
+        var finalEl = $('#finalAnswer');
+        if (finalEl) {
+          var isRtlFinal = sc.langCode !== 'en';
+          finalEl.setAttribute('dir', isRtlFinal ? 'rtl' : 'ltr');
+          finalEl.innerHTML = '<div class="final-left"><i data-lucide="check-circle-2"></i><span>✅ Final Answer:</span><span class="' + (isRtlFinal ? 'font-sans' : 'font-mono') + '">' + escapeHtml(sc.finalAnswer) + '</span></div><span class="verified-note">Verified Board Marking Standard</span>';
+        }
+
+        renderFollowUp();
+        refreshIcons();
+      }
+      function initDemo() {
+        renderScenario();
+
+        var tabs = $('#demoTabs');
+        if (tabs) {
+          tabs.addEventListener('keydown', function (e) {
+            if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+            var items = $$('.demo-tab', tabs);
+            var idx = items.indexOf(document.activeElement);
+            if (idx === -1) return;
+            e.preventDefault();
+            var next = e.key === 'ArrowRight' ? (idx + 1) % items.length : (idx - 1 + items.length) % items.length;
+            items[next].focus();
+            items[next].click();
+          });
+        }
+
+        $$('.tool-btn').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var type = btn.getAttribute('data-followup');
+            activeFollowUp = activeFollowUp === type ? null : type;
+            renderFollowUp();
+          });
+        });
+
+        var copyBtn = $('#copyBtn');
+        if (copyBtn) {
+          copyBtn.addEventListener('click', function () {
+            var sc = getScenario();
+            var textToCopy = 'Question:\n' + sc.question + '\n\nSolution:\n' + sc.steps.join('\n') + '\n\nFinal Answer: ' + sc.finalAnswer;
+            function done() {
+              setCopyUI(true);
+              setTimeout(function () { setCopyUI(false); }, 2200);
+            }
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(textToCopy).then(done).catch(done);
+            } else {
+              done();
+            }
+          });
+        }
+
+        var voiceBtn = $('#voiceBtn');
+        if (voiceBtn) {
+          voiceBtn.addEventListener('click', function () {
+            if (!('speechSynthesis' in window)) return;
+            if (isPlaying) {
+              stopVoice();
+              return;
+            }
+            window.speechSynthesis.cancel();
+            var sc = getScenario();
+            var textToRead = sc.question + '. Solution steps: ' + sc.steps.join('. ') + '. Final answer: ' + sc.finalAnswer;
+            var utterance = new SpeechSynthesisUtterance(textToRead);
+            utterance.lang = sc.langCode === 'ur' ? 'ur-PK' : 'en-US';
+            utterance.onend = function () { setVoiceUI(false); };
+            utterance.onerror = function () { setVoiceUI(false); };
+            setVoiceUI(true);
+            window.speechSynthesis.speak(utterance);
+          });
+        }
+
+        var quickAsk = $('#quickAsk');
+        var quickInput = $('#quickInput');
+        if (quickAsk) {
+          quickAsk.addEventListener('submit', function (e) {
+            e.preventDefault();
+            if (quickInput && quickInput.value.trim()) {
+              quickInput.focus();
+            }
+          });
+        }
+        if (quickInput) {
+          $$('.query-chip').forEach(function (chip) {
+            chip.addEventListener('click', function () {
+              quickInput.value = chip.getAttribute('data-query') || '';
+              quickInput.focus();
+            });
+          });
+        }
+      }
+
+      /* ---------- Review form ---------- */
+      function initReviewForm() {
+        var rating = 5;
+        var hover = 0;
+        var stars = $$('.rating-star');
+        function paintStars() {
+          var current = hover || rating;
+          stars.forEach(function (star) {
+            var value = Number(star.getAttribute('data-rating'));
+            var active = value <= current;
+            star.classList.toggle('active', active);
+            star.setAttribute('aria-checked', value === rating ? 'true' : 'false');
+          });
+        }
+        stars.forEach(function (star) {
+          star.addEventListener('click', function () {
+            rating = Number(star.getAttribute('data-rating'));
+            paintStars();
+          });
+          star.addEventListener('mouseenter', function () {
+            hover = Number(star.getAttribute('data-rating'));
+            paintStars();
+          });
+          star.addEventListener('mouseleave', function () {
+            hover = 0;
+            paintStars();
+          });
+        });
+        paintStars();
+
+        var form = $('#reviewForm');
+        var content = $('#formContent');
+        var success = $('#formSuccess');
+        var submitBtn = $('#reviewSubmit');
+        var another = $('#submitAnother');
+
+        if (form) {
+          form.addEventListener('submit', function (e) {
+            e.preventDefault();
+            if (!form.checkValidity()) {
+              form.reportValidity();
+              return;
+            }
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Submitting...';
+            setTimeout(function () {
+              submitBtn.disabled = false;
+              submitBtn.textContent = 'Submit Review';
+              if (content) content.style.display = 'none';
+              if (success) success.classList.add('show');
+              refreshIcons();
+            }, 650);
+          });
+        }
+        if (another) {
+          another.addEventListener('click', function () {
+            if (form) form.reset();
+            rating = 5;
+            hover = 0;
+            paintStars();
+            if (success) success.classList.remove('show');
+            if (content) content.style.display = 'block';
+          });
+        }
+      }
+
+      /* ---------- Footer / misc ---------- */
+      function initMisc() {
+        var year = $('#currentYear');
+        if (year) year.textContent = String(new Date().getFullYear());
+        var topBtn = $('#backToTop');
+        if (topBtn) {
+          topBtn.addEventListener('click', function () {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          });
+        }
+      }
+
+      function init() {
+        initTheme();
+        initNavigation();
+        initReveal();
+        initMetrics();
+        initDemo();
+        initReviewForm();
+        initMisc();
+        refreshIcons();
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', init);
+      } else {
+        init();
+      }
+    })();
+  </script>
 </body>
 </html>
