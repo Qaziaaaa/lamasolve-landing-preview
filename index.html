@@ -2194,5 +2194,879 @@
   </style>
 </head>
 <body id="top">
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <!-- ================= HEADER ================= -->
+  <header class="site-header" id="siteHeader">
+    <div class="nav-inner">
+      <nav class="desktop-nav nav-left" aria-label="Main navigation">
+        <a href="#demo" class="nav-link">AI Tutor &amp; Quizzes</a>
+        <a href="#demo" class="nav-link">Curriculum</a>
+        <div class="nav-dropdown" id="subjectsDropdown">
+          <button type="button" class="nav-link dropdown-trigger" aria-expanded="false" aria-haspopup="true">
+            <span>Subjects</span>
+            <i data-lucide="chevron-down"></i>
+          </button>
+          <div class="dropdown-menu" role="menu">
+            <a href="#" class="dropdown-item" role="menuitem"><i data-lucide="book-open"></i>Maths</a>
+            <a href="#" class="dropdown-item" role="menuitem"><i data-lucide="book-open"></i>Physics</a>
+            <a href="#" class="dropdown-item" role="menuitem"><i data-lucide="book-open"></i>Chemistry</a>
+            <a href="#" class="dropdown-item" role="menuitem"><i data-lucide="book-open"></i>Biology</a>
+            <a href="#" class="dropdown-item" role="menuitem"><i data-lucide="book-open"></i>Computer Science</a>
+            <a href="#" class="dropdown-item" role="menuitem"><i data-lucide="book-open"></i>English</a>
+            <a href="#" class="dropdown-item" role="menuitem"><i data-lucide="book-open"></i>Geography</a>
+            <a href="#" class="dropdown-item" role="menuitem"><i data-lucide="book-open"></i>History</a>
+          </div>
+        </div>
+      </nav>
+
+      <a href="#top" class="brand" aria-label="LamaSolve Home">
+        <img src="./public/logo.png" alt="LamaSolve Logo" class="logo-light" />
+        <img src="./public/logo-dark.png" alt="LamaSolve Logo" class="logo-dark" />
+      </a>
+
+      <div class="nav-right">
+        <a href="#" class="nav-link nav-extra">Dashboard</a>
+        <a href="#" class="nav-link nav-extra">Company</a>
+        <div class="nav-actions">
+          <button type="button" class="icon-btn theme-toggle" id="themeToggle" aria-label="Toggle color theme">
+            <i data-lucide="sun" class="sun-icon"></i>
+            <i data-lucide="moon" class="moon-icon"></i>
+          </button>
+          <a href="#" class="btn btn-ghost">Log In</a>
+          <a href="#" class="btn btn-primary">
+            <i data-lucide="user-plus"></i>
+            <span>Create Account</span>
+          </a>
+        </div>
+        <div class="mobile-controls">
+          <button type="button" class="icon-btn theme-toggle" id="mobileThemeToggle" aria-label="Toggle color theme">
+            <i data-lucide="sun" class="sun-icon"></i>
+            <i data-lucide="moon" class="moon-icon"></i>
+          </button>
+          <button type="button" class="icon-btn menu-btn" id="menuOpen" aria-label="Open Navigation Menu" aria-expanded="false" aria-controls="mobileDrawer">
+            <i data-lucide="menu"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="drawer-overlay" id="drawerOverlay"></div>
+
+  <aside class="mobile-drawer" id="mobileDrawer" aria-hidden="true" aria-label="Mobile navigation">
+    <div>
+      <div class="drawer-head">
+        <img src="./public/logo.png" alt="LamaSolve Logo" class="logo-light" />
+        <img src="./public/logo-dark.png" alt="LamaSolve Logo" class="logo-dark" />
+        <button type="button" class="icon-btn" id="menuClose" aria-label="Close Navigation Menu">
+          <i data-lucide="x"></i>
+        </button>
+      </div>
+
+      <div class="drawer-section" style="margin-top: 0.9rem;">
+        <a href="#demo" class="drawer-link" data-close-drawer>
+          <i data-lucide="sparkles"></i>
+          <span>AI Tutor &amp; Quizzes</span>
+        </a>
+        <a href="#demo" class="drawer-link accent" data-close-drawer>
+          <i data-lucide="graduation-cap"></i>
+          <span>KPK Curriculum Mode</span>
+        </a>
+        <a href="#" class="drawer-link" data-close-drawer>
+          <i data-lucide="layout-dashboard"></i>
+          <span>Dashboard</span>
+        </a>
+        <a href="#" class="drawer-link" data-close-drawer>
+          <i data-lucide="building-2"></i>
+          <span>Company</span>
+        </a>
+      </div>
+
+      <hr class="drawer-divider" />
+
+      <div>
+        <div class="drawer-subtitle">Quick Subjects</div>
+        <div class="quick-subjects">
+          <button type="button" class="quick-subject"><i data-lucide="book-open"></i>Maths</button>
+          <button type="button" class="quick-subject"><i data-lucide="book-open"></i>Physics</button>
+          <button type="button" class="quick-subject"><i data-lucide="book-open"></i>Chemistry</button>
+          <button type="button" class="quick-subject"><i data-lucide="book-open"></i>Biology</button>
+          <button type="button" class="quick-subject"><i data-lucide="book-open"></i>Computer Science</button>
+          <button type="button" class="quick-subject"><i data-lucide="book-open"></i>English</button>
+          <button type="button" class="quick-subject"><i data-lucide="book-open"></i>Geography</button>
+          <button type="button" class="quick-subject"><i data-lucide="book-open"></i>History</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="drawer-auth">
+      <a href="#" class="btn btn-outline">Log In</a>
+      <a href="#" class="btn btn-primary">Create Free Account</a>
+    </div>
+  </aside>
+
+  <main>
+    <!-- ================= 1. HERO ================= -->
+    <section class="hero" aria-labelledby="heroTitle">
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <div class="eyebrow reveal" style="--delay: 0ms;">
+            <span>🇵🇰 Official Pakistan Curriculum AI Platform</span>
+          </div>
+
+          <h1 class="hero-title reveal" id="heroTitle" style="--delay: 80ms;">
+            <span class="line">Syllabus-Aligned</span>
+            <span class="line"><span class="marker">AI Tutor</span></span>
+            <span class="line line-3">in English, <span class="pashto-word">پښتو</span> &amp; <span class="urdu-word">اردو</span></span>
+          </h1>
+
+          <p class="hero-sub reveal" style="--delay: 160ms;">
+            Step-by-step textbook solutions, numericals, and board exam prep for FBISE and Provincial BISE syllabi.
+          </p>
+
+          <div class="hero-actions reveal" style="--delay: 230ms;">
+            <a href="#demo" class="btn btn-primary btn-lg btn-shine">
+              <i data-lucide="graduation-cap"></i>
+              <span>Start Learning Free</span>
+              <i data-lucide="arrow-right"></i>
+            </a>
+            <a href="#demo" class="btn btn-outline btn-lg">
+              <i data-lucide="sparkles"></i>
+              <span>Open AI Tutor</span>
+            </a>
+          </div>
+
+          <div class="trust-chips reveal" style="--delay: 300ms;">
+            <div class="trust-chip"><i data-lucide="check"></i><span>FBISE &amp; all BISEs</span></div>
+            <div class="trust-chip"><i data-lucide="check"></i><span>English, Urdu &amp; Pashto</span></div>
+            <div class="trust-chip"><i data-lucide="check"></i><span>Step-by-step Math</span></div>
+            <div class="trust-chip"><i data-lucide="check"></i><span>100% Free Forever</span></div>
+          </div>
+        </div>
+
+        <div class="hero-art reveal" style="--delay: 260ms;" aria-hidden="true">
+          <div class="hero-art-blob"></div>
+          <img class="hero-illustration" src="https://cdn.prod.website-files.com/66b74339fc387196ca3341f8/66d41e81b5bebfb7d648c79f_hero-illustration-v2.svg" alt="" />
+          <div class="float-sticker sticker-a">📐 2x² + 5x − 3 = 0</div>
+          <div class="float-sticker sticker-b">اردو • پښتو</div>
+          <div class="float-sticker sticker-c">✅ Step-by-Step</div>
+          <svg class="doodle-arrow" viewBox="0 0 110 80" fill="none">
+            <path d="M8 12c28 44 60 54 90 40M86 38l14 14-18 8" stroke="var(--gold)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span class="spark s1">✦</span>
+          <span class="spark s2">✦</span>
+          <span class="spark s3">✦</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="hero-edge" aria-hidden="true">
+      <div class="wave-strip" style="--wave-color: var(--brand);"></div>
+      <div class="board-marquee">
+        <div class="marquee-track">
+          <div class="marquee-group">
+            <span>FBISE</span><i>✦</i>
+            <span>BISE Lahore (Punjab)</span><i>✦</i>
+            <span>BISE Peshawar (KPK)</span><i>✦</i>
+            <span>Karachi (BIEK &amp; BSEK)</span><i>✦</i>
+            <span>BISE Rawalpindi &amp; Multan</span><i>✦</i>
+            <span>BISE Quetta (Balochistan)</span><i>✦</i>
+            <span>Cambridge O &amp; A Levels</span><i>✦</i>
+          </div>
+          <div class="marquee-group" aria-hidden="true">
+            <span>FBISE</span><i>✦</i>
+            <span>BISE Lahore (Punjab)</span><i>✦</i>
+            <span>BISE Peshawar (KPK)</span><i>✦</i>
+            <span>Karachi (BIEK &amp; BSEK)</span><i>✦</i>
+            <span>BISE Rawalpindi &amp; Multan</span><i>✦</i>
+            <span>BISE Quetta (Balochistan)</span><i>✦</i>
+            <span>Cambridge O &amp; A Levels</span><i>✦</i>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- ================= 2. INTERACTIVE DEMO ================= -->
+    <section id="demo" class="section demo-section" aria-labelledby="demoTitle">
+      <img class="demo-flower" src="https://cdn.prod.website-files.com/66b74339fc387196ca3341f8/66c7140403f4ce1c8aa304ad_flower.svg" alt="" aria-hidden="true" />
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="badge"><i data-lucide="sparkles"></i><span>Interactive Demo Preview</span></span>
+          <h2 id="demoTitle">Experience LamaSolve in Action</h2>
+          <p>Try real textbook questions across Physics, Chemistry, Biology, and Maths in your preferred language.</p>
+        </div>
+
+        <div class="demo-shell reveal" style="--delay: 90ms;">
+          <div class="demo-window">
+            <div class="demo-titlebar">
+              <div class="title-left">
+                <div class="traffic" aria-hidden="true"><span></span><span></span><span></span></div>
+                <div class="demo-title">
+                  <i data-lucide="graduation-cap"></i>
+                  <span>LamaSolve AI Demo</span>
+                </div>
+              </div>
+              <div class="demo-actions">
+                <button type="button" class="demo-btn" id="copyBtn" title="Copy solution to clipboard">
+                  <i data-lucide="copy" id="copyIcon"></i>
+                  <span id="copyLabel">Copy Steps</span>
+                </button>
+                <button type="button" class="demo-btn" id="voiceBtn" title="Listen to explanation">
+                  <i data-lucide="volume-2" id="voiceIcon"></i>
+                  <span id="voiceLabel">Voice</span>
+                </button>
+                <span class="demo-hint">Step-by-Step Preview</span>
+              </div>
+            </div>
+
+            <div class="demo-tabs" id="demoTabs" role="tablist" aria-label="Demo scenarios"></div>
+
+            <div class="demo-body">
+              <div class="demo-context">
+                <div class="context-left" id="demoContextLeft"></div>
+                <div class="context-right" id="demoContextRight"></div>
+              </div>
+
+              <div class="question-card">
+                <div class="question-top">
+                  <div class="student">
+                    <div class="student-avatar" id="studentInitial"></div>
+                    <span class="student-name" id="studentName"></span>
+                  </div>
+                  <span class="textbook-pill"><i data-lucide="camera"></i>Textbook</span>
+                </div>
+                <p class="question-text" id="questionText"></p>
+              </div>
+
+              <div class="solution-card">
+                <div class="solution-head">
+                  <div class="solution-head-left">
+                    <i data-lucide="sparkles"></i>
+                    <span>🧩 Solution:</span>
+                  </div>
+                  <span class="solution-note">Zero bloat • Plain notation</span>
+                </div>
+
+                <div class="steps-container" id="solutionSteps"></div>
+
+                <div class="final-answer" id="finalAnswer"></div>
+
+                <div class="tools">
+                  <div class="tools-row">
+                    <span class="tools-label">Tools:</span>
+                    <button type="button" class="tool-btn" data-followup="simpler">
+                      <i data-lucide="lightbulb"></i><span>Explain Simpler</span>
+                    </button>
+                    <button type="button" class="tool-btn" data-followup="quiz">
+                      <i data-lucide="target"></i><span>Self-Check Quiz</span>
+                    </button>
+                    <button type="button" class="tool-btn" data-followup="pastPaper">
+                      <i data-lucide="file-text"></i><span>Past Paper</span>
+                    </button>
+                  </div>
+
+                  <div class="followup-wrap" id="followupWrap">
+                    <div class="followup-card" id="followupCard"></div>
+                  </div>
+                </div>
+              </div>
+
+              <form class="quick-ask" id="quickAsk" novalidate>
+                <div class="quick-ask-field">
+                  <i data-lucide="search"></i>
+                  <input type="text" id="quickInput" placeholder="Ask any textbook numerical or theory question..." aria-label="Ask any textbook numerical or theory question" />
+                </div>
+                <div class="quick-ask-actions">
+                  <button type="button" class="camera-btn" title="Upload photo of textbook problem" aria-label="Upload photo of textbook problem">
+                    <i data-lucide="camera"></i>
+                  </button>
+                  <button type="submit" class="btn btn-primary">
+                    <i data-lucide="sparkles"></i>
+                    <span>Solve in Tutor</span>
+                  </button>
+                </div>
+              </form>
+
+              <div class="try-queries">
+                <span class="try-label">Try queries:</span>
+                <button type="button" class="query-chip" data-query="Explain Ohm's Law with V = IR formula and graph in Physics">⚡ Physics: Ohm's Law</button>
+                <button type="button" class="query-chip" data-query="Explain Chemical Equilibrium and Le Chatelier's Principle">🧪 Chemistry: Le Chatelier</button>
+                <button type="button" class="query-chip" data-query="د پروټین جوړښت او امینو اسیدونو لنډیز په پښتو کې بیان کړئ">🧬 Biology: په پښتو کې</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 3. METRICS RIBBON ================= -->
+    <section class="metrics-section" aria-label="Platform highlights">
+      <div class="container container-mid">
+        <div class="metrics-ribbon reveal">
+          <div class="metrics-grid">
+            <div class="metric-card">
+              <p class="metric-value" data-count="5" data-suffix="+">5+</p>
+              <p class="metric-label">Boards</p>
+              <p class="metric-sub">Federal &amp; Provincial</p>
+            </div>
+            <div class="metric-card">
+              <p class="metric-value">All</p>
+              <p class="metric-label">Classes</p>
+              <p class="metric-sub">Grades 1–12 &amp; Entry</p>
+            </div>
+            <div class="metric-card">
+              <p class="metric-value" data-count="3">3</p>
+              <p class="metric-label">Languages</p>
+              <p class="metric-sub">English • اردو • پښتو</p>
+            </div>
+            <div class="metric-card">
+              <p class="metric-value" data-count="5">5</p>
+              <p class="metric-label">Modes</p>
+              <p class="metric-sub">Hints to Exam Prep</p>
+            </div>
+            <div class="metric-card">
+              <p class="metric-value emerald" data-count="100" data-suffix="%">100%</p>
+              <p class="metric-label">Free</p>
+              <p class="metric-sub">Zero subscription fees</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- ================= 4. WHY CHOOSE LAMASOLVE ================= -->
+    <section id="why" class="section why-section" aria-labelledby="whyTitle">
+      <img class="why-flower" src="https://cdn.prod.website-files.com/66b74339fc387196ca3341f8/66c7140403f4ce1c8aa304ad_flower.svg" alt="" aria-hidden="true" />
+      <img class="why-arrow" src="https://cdn.prod.website-files.com/66b74339fc387196ca3341f8/66d8482b48cd16dd6d585d40_arrow-swirl-2.svg" alt="" aria-hidden="true" />
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="badge"><i data-lucide="sparkles"></i><span>The Smart Choice for Pakistani Students</span></span>
+          <h2 id="whyTitle">Why Choose LamaSolve?</h2>
+          <p>Generic chatbots deliver foreign syllabi, broken math symbols, and awkward machine translations. LamaSolve is custom-engineered specifically for Matric &amp; Intermediate board success in Pakistan.</p>
+        </div>
+
+        <div class="why-grid">
+          <article class="why-card reveal" style="--delay: 0ms;">
+            <div class="why-top">
+              <span class="why-badge">FBISE &amp; Provincial Boards</span>
+              <div class="why-icon"><i data-lucide="book-open"></i></div>
+            </div>
+            <div class="why-content">
+              <h3>100% Pakistan Curriculum Aligned</h3>
+              <p class="why-desc">Unlike generic international tools, LamaSolve is trained specifically on official textbook curricula of Federal Board (FBISE), Punjab (PCTB), KPK, Sindh (STBB), and Balochistan (BTBB). Solves exact board textbook exercises and past paper numerical problems.</p>
+            </div>
+            <div class="why-highlights">
+              <div class="why-highlight"><i data-lucide="check"></i><span>Matches FBISE &amp; all Provincial BISEs</span></div>
+              <div class="why-highlight"><i data-lucide="check"></i><span>Past paper numerical formats</span></div>
+              <div class="why-highlight"><i data-lucide="check"></i><span>All classes from primary to college &amp; entry tests</span></div>
+            </div>
+          </article>
+
+          <article class="why-card accent-emerald reveal" style="--delay: 70ms;">
+            <div class="why-top">
+              <span class="why-badge">English • اردو • پښتو</span>
+              <div class="why-icon"><i data-lucide="languages"></i></div>
+            </div>
+            <div class="why-content">
+              <h3>True Trilingual Auto-Detection</h3>
+              <p class="why-desc">Ask your question in English, Urdu (اردو), or Pashto (پښتو). LamaSolve auto-detects your native language in real time with zero language mixing, outputting natural phrases and authentic scientific terminology.</p>
+            </div>
+            <div class="why-highlights">
+              <div class="why-highlight"><i data-lucide="check"></i><span>Zero awkward language mixing</span></div>
+              <div class="why-highlight"><i data-lucide="check"></i><span>Authentic Urdu &amp; Pashto script</span></div>
+              <div class="why-highlight"><i data-lucide="check"></i><span>Real-time auto language detection</span></div>
+            </div>
+          </article>
+
+          <article class="why-card accent-blue reveal" style="--delay: 140ms;">
+            <div class="why-top">
+              <span class="why-badge">Distraction-Free Steps</span>
+              <div class="why-icon"><i data-lucide="check-circle-2"></i></div>
+            </div>
+            <div class="why-content">
+              <h3>Anti-Bloat Step-by-Step Math</h3>
+              <p class="why-desc">Strict formatting constraints ensure mathematical solutions are clean and readable. No broken LaTeX notation ($$), no conversational clutter ("Let us start with..."), and no confusing "Step 1" labels.</p>
+            </div>
+            <div class="why-highlights">
+              <div class="why-highlight"><i data-lucide="check"></i><span>Plain notation (no LaTeX bugs)</span></div>
+              <div class="why-highlight"><i data-lucide="check"></i><span>Each working step on a new line</span></div>
+              <div class="why-highlight"><i data-lucide="check"></i><span>Clean final answer summary</span></div>
+            </div>
+          </article>
+
+          <article class="why-card accent-amber reveal" style="--delay: 0ms;">
+            <div class="why-top">
+              <span class="why-badge">Personalized Study</span>
+              <div class="why-icon"><i data-lucide="zap"></i></div>
+            </div>
+            <div class="why-content">
+              <h3>5 Pedagogical Learning Modes</h3>
+              <p class="why-desc">Choose how you learn best: Concept Explanation for deep theory, Guiding Hints for step-by-step clues, Step-by-Step Numerical Solvers, Board Exam Past Papers, or Interactive Chapter Quizzes.</p>
+            </div>
+            <div class="why-highlights">
+              <div class="why-highlight"><i data-lucide="check"></i><span>Guiding hint-by-hint clues</span></div>
+              <div class="why-highlight"><i data-lucide="check"></i><span>Past board examination drill</span></div>
+              <div class="why-highlight"><i data-lucide="check"></i><span>Instant self-test chapter quizzes</span></div>
+            </div>
+          </article>
+
+          <article class="why-card accent-purple reveal" style="--delay: 70ms;">
+            <div class="why-top">
+              <span class="why-badge">Snap &amp; Solve</span>
+              <div class="why-icon"><i data-lucide="camera"></i></div>
+            </div>
+            <div class="why-content">
+              <h3>Visual Camera &amp; Diagram Solver</h3>
+              <p class="why-desc">Capture or upload textbook problems, handwritten notebook numericals, physics circuits, or biology cell diagrams directly from your phone. Our visual engine extracts the question and provides instant guidance.</p>
+            </div>
+            <div class="why-highlights">
+              <div class="why-highlight"><i data-lucide="check"></i><span>Direct smartphone camera snap</span></div>
+              <div class="why-highlight"><i data-lucide="check"></i><span>Circuit &amp; diagram reasoning</span></div>
+              <div class="why-highlight"><i data-lucide="check"></i><span>Handwritten math recognition</span></div>
+            </div>
+          </article>
+
+          <article class="why-card accent-emerald reveal" style="--delay: 140ms;">
+            <div class="why-top">
+              <span class="why-badge">Zero Subscription Fees</span>
+              <div class="why-icon"><i data-lucide="shield-check"></i></div>
+            </div>
+            <div class="why-content">
+              <h3>100% Free for Pakistani Students</h3>
+              <p class="why-desc">High-quality education should never be gated behind costly Rs 10,000/month academy tuition fees. LamaSolve is completely free for every student across Pakistan across all classes and exam preparations.</p>
+            </div>
+            <div class="why-highlights">
+              <div class="why-highlight"><i data-lucide="check"></i><span>Zero subscription or hidden fees</span></div>
+              <div class="why-highlight"><i data-lucide="check"></i><span>Instant 24/7 unlimited access</span></div>
+              <div class="why-highlight"><i data-lucide="check"></i><span>No credit card required</span></div>
+            </div>
+          </article>
+        </div>
+
+        <div class="compare-banner reveal">
+          <div class="compare-head">
+            <span class="compare-overline">Clear Value Comparison</span>
+            <h3>LamaSolve vs Traditional Academies vs Generic AI</h3>
+            <p>Why thousands of students across FBISE, Punjab, KPK, Sindh, and Balochistan choose LamaSolve over stressful coaching centers.</p>
+          </div>
+
+          <div class="compare-grid">
+            <div class="compare-card">
+              <h4>Traditional Academies</h4>
+              <ul class="compare-list">
+                <li><span>✕</span><span>Rs 5,000–15,000 monthly tuition fees</span></li>
+                <li><span>✕</span><span>Fixed schedules &amp; commute hassle</span></li>
+                <li><span>✕</span><span>Limited 1-on-1 doubt time</span></li>
+              </ul>
+            </div>
+
+            <div class="compare-card amber">
+              <h4>Generic Chatbots</h4>
+              <ul class="compare-list">
+                <li><span>✕</span><span>Foreign UK/US textbook mismatch</span></li>
+                <li><span>✕</span><span>Broken LaTeX formatting ($$) on mobile</span></li>
+                <li><span>✕</span><span>Awkward language mixing in Urdu &amp; Pashto</span></li>
+              </ul>
+            </div>
+
+            <div class="compare-card winner">
+              <h4>LamaSolve AI Tutor</h4>
+              <ul class="compare-list">
+                <li><span>✓</span><span>100% Free for every Pakistani student</span></li>
+                <li><span>✓</span><span>FBISE &amp; Provincial textbook board aligned</span></li>
+                <li><span>✓</span><span>Pure English, Urdu &amp; Pashto auto-detect</span></li>
+                <li><span>✓</span><span>Anti-bloat clean step-by-step math solver</span></li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="compare-footer">
+            <span>Empowering students everywhere with instant, syllabus-accurate tutoring.</span>
+            <div class="compare-actions">
+              <a href="#demo" class="btn btn-white btn-sm">Start Learning Free</a>
+              <a href="#demo" class="btn btn-glass btn-sm">Open AI Tutor</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- ================= 5. HOW IT WORKS ================= -->
+    <section class="section section-alt steps-section" aria-labelledby="howTitle">
+      <img class="steps-doodle" src="https://cdn.prod.website-files.com/66b74339fc387196ca3341f8/66d8482b48cd16dd6d585d40_arrow-swirl-2.svg" alt="" aria-hidden="true" />
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="badge"><i data-lucide="target"></i><span>Simple Workflow</span></span>
+          <h2 id="howTitle">Start Excelling in 3 Easy Steps</h2>
+          <p>No complex setup. Get directly to the answer you need in seconds.</p>
+        </div>
+
+        <div class="steps-grid">
+          <article class="step-card reveal" style="--delay: 0ms;">
+            <div class="step-number">01</div>
+            <h3>Select Board &amp; Level</h3>
+            <p>Choose your education board (FBISE, KPK, Punjab, Sindh, Balochistan) and class level (Class 1 to 12, MDCAT, ECAT).</p>
+          </article>
+
+          <article class="step-card reveal" style="--delay: 100ms;">
+            <div class="step-number">02</div>
+            <h3>Ask in Your Language</h3>
+            <p>Type, speak, or take a camera photo of your textbook question in English, اردو, or پښتو.</p>
+          </article>
+
+          <article class="step-card reveal" style="--delay: 200ms;">
+            <div class="step-number">03</div>
+            <h3>Master &amp; Test</h3>
+            <p>Receive step-by-step mathematical working, practice past-paper problems, and take instant quizzes.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 6. FAQ ================= -->
+    <section class="section faq-section" aria-labelledby="faqTitle">
+      <div class="container faq-card">
+        <span class="faq-q q1" aria-hidden="true">?</span>
+        <span class="faq-q q2" aria-hidden="true">?</span>
+        <div class="section-head reveal">
+          <span class="badge"><i data-lucide="help-circle"></i><span>Help &amp; Knowledge Center</span></span>
+          <h2 id="faqTitle">Frequently Asked Questions</h2>
+          <p>Have questions about Pakistan board alignment, trilingual auto-detection in English, Urdu, or Pashto, or how our clean step-by-step math solver works? Explore our answers.</p>
+        </div>
+        <div class="faq-cta reveal" style="--delay: 90ms;">
+          <a href="#" class="btn btn-primary">
+            <i data-lucide="help-circle"></i>
+            <span>View All FAQs</span>
+            <i data-lucide="arrow-right"></i>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 7. TRUSTED BY STUDENTS ================= -->
+    <section class="section reviews-section" aria-labelledby="reviewsTitle">
+      <div class="container">
+        <img class="reviews-illustration" src="https://cdn.prod.website-files.com/66b74339fc387196ca3341f8/66d18f87f3e440d19c822453_enjoy-results.svg" alt="" aria-hidden="true" />
+        <div class="section-head reveal">
+          <span class="badge badge-amber"><i data-lucide="star"></i><span>Verified Student Feedback</span></span>
+          <h2 id="reviewsTitle">Trusted by Pakistani Students</h2>
+          <p>Real student stories from Punjab, KPK, Sindh, Balochistan, and Federal Board exams.</p>
+          <div class="rating-summary" aria-label="Rated 4.9 out of 5 across Pakistan">
+            <i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i>
+            <span>4.9/5 Average Rating across Pakistan</span>
+          </div>
+        </div>
+
+        <div class="reviews-grid">
+          <article class="review-card reveal" style="--delay: 0ms;">
+            <div class="review-top-group">
+              <div class="review-meta">
+                <span class="verified-pill"><i data-lucide="check-circle-2"></i><span>Verified Student</span></span>
+                <span class="review-subject">⚡ Physics &amp; Chemistry</span>
+              </div>
+              <div class="review-stars" aria-label="5 out of 5 stars">
+                <i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i>
+              </div>
+              <p class="review-text">"My Physics numericals in Chapter 3 (Motion &amp; Force) were always confusing in my academy. LamaSolve's step-by-step solver broke down each formula cleanly without conversational clutter. Scored 82/85 in my board annual exam!"</p>
+            </div>
+            <div class="review-footer">
+              <div class="review-person">
+                <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=120&amp;h=120&amp;fit=crop&amp;crop=face" alt="Maryam Fatima" loading="lazy" referrerpolicy="no-referrer" />
+                <div class="person-info">
+                  <h4 class="person-name">Maryam Fatima</h4>
+                  <p class="person-role">Class 11 FSC Pre-Medical</p>
+                </div>
+              </div>
+              <div class="review-tags">
+                <span class="board-tag">BISE Lahore (Punjab Board)</span>
+                <span class="city-tag"><i data-lucide="map-pin"></i><span>Lahore</span></span>
+              </div>
+            </div>
+          </article>
+
+          <article class="review-card reveal" style="--delay: 80ms;">
+            <div class="review-top-group">
+              <div class="review-meta">
+                <span class="verified-pill"><i data-lucide="check-circle-2"></i><span>Verified Student</span></span>
+                <span class="review-subject">📐 Mathematics</span>
+              </div>
+              <div class="review-stars" aria-label="5 out of 5 stars">
+                <i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i>
+              </div>
+              <p class="review-text">"Federal board past paper questions demand exact textbook proofs. LamaSolve gave me the exact quadratic formula and matrix derivation steps required by the FBISE marking scheme. The clean notation on mobile is incredible."</p>
+            </div>
+            <div class="review-footer">
+              <div class="review-person">
+                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=120&amp;h=120&amp;fit=crop&amp;crop=face" alt="Muhammad Bilal" loading="lazy" referrerpolicy="no-referrer" />
+                <div class="person-info">
+                  <h4 class="person-name">Muhammad Bilal</h4>
+                  <p class="person-role">Class 10 Matric Science</p>
+                </div>
+              </div>
+              <div class="review-tags">
+                <span class="board-tag">Federal Board (FBISE)</span>
+                <span class="city-tag"><i data-lucide="map-pin"></i><span>Islamabad</span></span>
+              </div>
+            </div>
+          </article>
+
+          <article class="review-card reveal" style="--delay: 160ms;">
+            <div class="review-top-group">
+              <div class="review-meta">
+                <span class="verified-pill"><i data-lucide="check-circle-2"></i><span>Verified Student</span></span>
+                <span class="review-subject">⚡ فزیک او کیمیا (Pashto)</span>
+              </div>
+              <div class="review-stars" aria-label="5 out of 5 stars">
+                <i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i>
+              </div>
+              <p class="review-text" dir="rtl" lang="ps">"په پښتو ژبه کې د فزیک د عددي سوالونو او فورمولونو وضاحت ډېر غوره دی. د نیوټن قوانین او د برېښنا موضوعات یې راته ډېر اسانه کړل. په پیښور بورډ کې زما ساینس ډېر ښه شو. مننه لاما سالو!"</p>
+            </div>
+            <div class="review-footer">
+              <div class="review-person">
+                <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=120&amp;h=120&amp;fit=crop&amp;crop=face" alt="Sardar Wali Khan" loading="lazy" referrerpolicy="no-referrer" />
+                <div class="person-info">
+                  <h4 class="person-name">Sardar Wali Khan</h4>
+                  <p class="person-role">Class 9 Matric Science</p>
+                </div>
+              </div>
+              <div class="review-tags">
+                <span class="board-tag">BISE Peshawar (KPK Board)</span>
+                <span class="city-tag"><i data-lucide="map-pin"></i><span>Peshawar</span></span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+    <!-- ================= 8. REVIEW SUBMISSION ================= -->
+    <section class="section feedback-section" aria-labelledby="feedbackTitle">
+      <div class="container">
+        <div class="review-form-wrap reveal">
+          <div class="form-art" aria-hidden="true">
+            <div class="form-art-blob"></div>
+            <span class="form-art-stars">✦ ✦</span>
+            <img class="form-pencil" src="https://cdn.prod.website-files.com/66b74339fc387196ca3341f8/66d4332a6a1cec7559b4a1d0_design.svg" alt="" />
+          </div>
+          <div class="form-card">
+            <div id="formContent">
+              <div class="form-head">
+                <h3 id="feedbackTitle">Share Your Feedback</h3>
+                <p>Help fellow Pakistani students excel with LamaSolve.</p>
+              </div>
+
+              <form id="reviewForm" novalidate>
+                <div class="rating-label" id="ratingLabel">Select Rating</div>
+                <div class="rating-stars" role="radiogroup" aria-labelledby="ratingLabel">
+                  <button type="button" class="rating-star active" data-rating="1" aria-label="Rate 1 stars" aria-checked="true" role="radio"><i data-lucide="star"></i></button>
+                  <button type="button" class="rating-star active" data-rating="2" aria-label="Rate 2 stars" aria-checked="true" role="radio"><i data-lucide="star"></i></button>
+                  <button type="button" class="rating-star active" data-rating="3" aria-label="Rate 3 stars" aria-checked="true" role="radio"><i data-lucide="star"></i></button>
+                  <button type="button" class="rating-star active" data-rating="4" aria-label="Rate 4 stars" aria-checked="true" role="radio"><i data-lucide="star"></i></button>
+                  <button type="button" class="rating-star active" data-rating="5" aria-label="Rate 5 stars" aria-checked="true" role="radio"><i data-lucide="star"></i></button>
+                </div>
+
+                <div class="form-row">
+                  <div class="field">
+                    <label for="reviewName">Full Name</label>
+                    <input id="reviewName" name="name" type="text" placeholder="e.g. Bilal Khan" required />
+                  </div>
+                  <div class="field">
+                    <label for="reviewRole">Class / Board</label>
+                    <input id="reviewRole" name="role" type="text" placeholder="e.g. Class 10 (FBISE)" required />
+                  </div>
+                </div>
+
+                <div class="field">
+                  <label for="reviewContent">Your Review</label>
+                  <textarea id="reviewContent" name="content" placeholder="How has LamaSolve helped your board exam preparation?" required></textarea>
+                </div>
+
+                <button type="submit" class="btn btn-primary form-submit" id="reviewSubmit">Submit Review</button>
+              </form>
+            </div>
+
+            <div class="form-success" id="formSuccess" aria-live="polite">
+              <div class="success-icon"><i data-lucide="check-circle-2"></i></div>
+              <h3>Thank You!</h3>
+              <p>Your review has been submitted for moderation. It will be displayed on the website once approved by our team.</p>
+              <button type="button" class="btn btn-outline" id="submitAnother">Submit Another</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 9. CLOSING CTA ================= -->
+    <section class="section cta-section" aria-labelledby="ctaTitle">
+      <div class="container container-mid">
+        <div class="cta-banner reveal">
+          <div class="cta-inner">
+            <div class="cta-copy">
+              <div class="cta-badge">
+                <span>🇵🇰 All Classes (1–12) &amp; Entry Tests</span>
+                <span class="dot">•</span>
+                <span>100% Free Forever</span>
+              </div>
+              <h2 id="ctaTitle">Ready to Excel in Your Board Exams?</h2>
+              <p>Start learning with step-by-step guidance tailored to your exact Pakistan board, textbook chapters, and native language.</p>
+              <a href="#demo" class="btn btn-white btn-shine">
+                <i data-lucide="graduation-cap"></i>
+                <span>Start Learning Now</span>
+              </a>
+              <div class="cta-checks">
+                <div class="cta-check"><i data-lucide="check-circle-2"></i><span>100% Free</span></div>
+                <div class="cta-check"><i data-lucide="check-circle-2"></i><span>All Boards (FBISE &amp; BISE)</span></div>
+                <div class="cta-check"><i data-lucide="check-circle-2"></i><span>English, Urdu &amp; Pashto</span></div>
+              </div>
+            </div>
+            <div class="cta-art" aria-hidden="true">
+              <div class="cta-art-blob"></div>
+              <img src="https://cdn.prod.website-files.com/66b74339fc387196ca3341f8/66d193262b0b25a14d66b5a0_problem.svg" alt="" />
+              <span class="spark s1">✦</span>
+              <span class="spark s2">✦</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="wave-strip wave-flip" style="--wave-color: var(--brand-dark);" aria-hidden="true"></div>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="footer">
+    <div class="footer-trust">
+      <div class="container">
+        <div class="footer-trust-grid">
+          <div class="footer-trust-item">
+            <div class="trust-icon blue"><i data-lucide="graduation-cap"></i></div>
+            <div>
+              <div class="trust-title">30+ Pakistani Boards</div>
+              <div class="trust-sub">FBISE, Punjab, KPK, Sindh &amp; Balochistan</div>
+            </div>
+          </div>
+          <div class="footer-trust-item">
+            <div class="trust-icon emerald"><i data-lucide="languages"></i></div>
+            <div>
+              <div class="trust-title">Trilingual Tutoring</div>
+              <div class="trust-sub">Native English, اردو (Urdu) &amp; پښتو (Pashto)</div>
+            </div>
+          </div>
+          <div class="footer-trust-item">
+            <div class="trust-icon amber"><i data-lucide="sparkles"></i></div>
+            <div>
+              <div class="trust-title">Step-by-Step AI</div>
+              <div class="trust-sub">Detailed numerical derivations &amp; theory</div>
+            </div>
+          </div>
+          <div class="footer-trust-item">
+            <div class="trust-icon indigo"><i data-lucide="shield-check"></i></div>
+            <div>
+              <div class="trust-title">Curriculum Aligned</div>
+              <div class="trust-sub">Strictly follows National Curriculum schemes</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-main">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <div class="footer-brand-logo">
+              <img src="./public/logo.png" alt="LamaSolve Logo" class="logo-light" />
+              <img src="./public/logo-dark.png" alt="LamaSolve Logo" class="logo-dark" />
+            </div>
+            <p>Empowering students across Pakistan with 24/7 personalized AI tutoring. Master complex textbook numericals, biology concepts, physics derivations, and board exam marking schemes in your native language.</p>
+
+            <div class="footer-lang-title">
+              <i data-lucide="globe"></i>
+              <span>Supported Learning Languages:</span>
+            </div>
+            <div class="footer-lang-badges">
+              <span class="lang-badge">🇬🇧 English (National Medium)</span>
+              <span class="lang-badge">🇵🇰 اردو (قومی زبان)</span>
+              <span class="lang-badge">🇵🇰 پښتو (Pashto)</span>
+            </div>
+
+            <div class="footer-status">
+              <i data-lucide="shield-check"></i>
+              <span>LamaSolve AI Tutor Active · 24/7 Academic Support</span>
+            </div>
+          </div>
+
+          <div class="footer-col">
+            <h3>Educational Boards</h3>
+            <ul>
+              <li class="static">Federal Board (FBISE)</li>
+              <li class="static">BISE Lahore (Punjab)</li>
+              <li class="static">BISE Peshawar (KPK)</li>
+              <li class="static">Karachi (BIEK &amp; BSEK)</li>
+              <li class="static">BISE Rawalpindi &amp; Multan</li>
+              <li class="static">BISE Quetta (Balochistan)</li>
+              <li class="static">Cambridge O &amp; A Levels</li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h3>Core Subjects</h3>
+            <ul>
+              <li><a href="#">Mathematics &amp; Algebra</a></li>
+              <li><a href="#">Physics &amp; Numericals</a></li>
+              <li><a href="#">Chemistry &amp; Equations</a></li>
+              <li><a href="#">Biology &amp; Diagrams</a></li>
+              <li><a href="#">Computer Science (C++)</a></li>
+              <li><a href="#">Past Papers &amp; Marking Scheme</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h3>Platform &amp; Legal</h3>
+            <ul>
+              <li><a href="#">About LamaSolve</a></li>
+              <li><a href="#">Frequently Asked Questions</a></li>
+              <li><a href="#">Student Dashboard</a></li>
+              <li><a href="#">Privacy Policy</a></li>
+              <li><a href="#">Contact &amp; Helpdesk</a></li>
+              <li><a href="#">Reviews Moderation</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h3>Connect &amp; Help</h3>
+            <ul>
+              <li class="static">Join our student community, get exam tips, and receive platform updates.</li>
+            </ul>
+            <div class="social-row">
+              <a href="https://www.linkedin.com/company/lamasolve/" target="_blank" rel="noopener noreferrer" class="social-btn linkedin" aria-label="LinkedIn"><i data-lucide="linkedin"></i></a>
+              <a href="https://www.instagram.com/lamasolve?igsi=MXdwN3p4eGJtMGRvZA==" target="_blank" rel="noopener noreferrer" class="social-btn instagram" aria-label="Instagram"><i data-lucide="instagram"></i></a>
+              <a href="#" class="social-btn mail" aria-label="Email Support"><i data-lucide="mail"></i></a>
+            </div>
+            <div class="support-box">
+              <span class="support-title">Academic Support</span>
+              <span>Dedicated support for Pakistani students, teachers, and schools.</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <div class="footer-copy">
+            <span>© <span id="currentYear">2026</span> LamaSolve AI. All rights reserved.</span>
+            <span>•</span>
+            <span>Built with</span>
+            <i data-lucide="heart"></i>
+            <span>for Pakistani students nationwide.</span>
+          </div>
+          <div class="footer-bottom-links">
+            <a href="#">Privacy Policy</a>
+            <a href="#">FAQs</a>
+            <a href="#">Contact</a>
+            <button type="button" class="back-to-top" id="backToTop">
+              <span>Back to top</span>
+              <i data-lucide="arrow-up"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
 </body>
 </html>
