@@ -475,7 +475,8 @@
       overflow: hidden;
       background: var(--brand);
       color: #FFFFFF;
-      padding: calc(var(--header-h) + 62px) 0 88px;
+      padding: calc(var(--header-h) + 74px) 0 90px;
+      isolation: isolate;
     }
     .hero::before {
       content: "";
@@ -490,27 +491,56 @@
       position: absolute;
       inset: 0;
       background:
-        radial-gradient(50% 55% at 82% 45%, rgba(245, 190, 63, 0.24), transparent 70%),
-        radial-gradient(44% 44% at 8% 92%, rgba(26, 77, 148, 0.75), transparent 70%);
+        radial-gradient(52% 58% at 50% 24%, rgba(245, 190, 63, 0.28), transparent 72%),
+        radial-gradient(38% 42% at 6% 94%, rgba(26, 77, 148, 0.8), transparent 72%),
+        radial-gradient(34% 38% at 96% 82%, rgba(52, 211, 153, 0.12), transparent 74%);
       pointer-events: none;
     }
+    .hero-flower,
+    .hero-swirl {
+      position: absolute;
+      z-index: 1;
+      pointer-events: none;
+      filter: brightness(0) invert(1);
+      opacity: 0.15;
+    }
+    .hero-flower { width: 160px; top: 21%; left: 3%; transform: rotate(-18deg); }
+    .hero-swirl { width: 150px; right: 3%; bottom: 16%; transform: rotate(8deg); }
+    .hero-spark {
+      position: absolute;
+      z-index: 1;
+      color: var(--gold);
+      line-height: 1;
+      animation: twinkle 2.8s ease-in-out infinite;
+      pointer-events: none;
+    }
+    .hero-spark.hs1 { top: 25%; right: 12%; font-size: 1.7rem; }
+    .hero-spark.hs2 { top: 47%; left: 10%; font-size: 1.15rem; animation-delay: 0.9s; }
+    .hero-spark.hs3 { bottom: 18%; right: 21%; font-size: 1rem; animation-delay: 1.5s; }
+
     .hero-inner {
       position: relative;
       z-index: 2;
-      display: grid;
-      grid-template-columns: 1.02fr 0.98fr;
-      gap: 34px;
+      display: flex;
+      flex-direction: column;
       align-items: center;
-      max-width: 1240px;
+      gap: 0;
+      max-width: 1080px;
     }
-    .hero-copy { text-align: left; }
+    .hero-copy {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
 
     .hero .eyebrow {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      padding: 8px 14px;
-      margin-bottom: 18px;
+      padding: 8px 15px;
+      margin-bottom: 24px;
       background: var(--gold);
       color: var(--ink);
       border: 2.5px solid var(--ink);
@@ -519,16 +549,20 @@
       font-weight: 800;
       line-height: 1.25;
       box-shadow: 4px 4px 0 #FFFFFF;
-      transform: rotate(-1.5deg);
+      transform: rotate(-1.2deg);
     }
+    .hero .eyebrow .eyebrow-spark { font-size: 0.9em; line-height: 1; }
+    .hero .eyebrow .eyebrow-dot { width: 4px; height: 4px; border-radius: 50%; background: var(--ink); opacity: 0.55; }
 
     .hero h1 {
       font-family: 'Fredoka', 'Plus Jakarta Sans', 'Noto Sans Arabic', sans-serif;
-      font-size: clamp(3rem, 5.5vw, 4.85rem);
-      line-height: 0.98;
-      letter-spacing: -0.025em;
+      font-size: clamp(3rem, 6.4vw, 5.7rem);
+      line-height: 0.94;
+      letter-spacing: -0.03em;
       color: #FFFFFF;
-      margin: 0 0 20px;
+      text-align: center;
+      max-width: 980px;
+      margin: 0 auto 22px;
     }
     .hero h1 .line { display: block; }
     .hero h1 .marker {
@@ -550,9 +584,9 @@
       box-shadow: 4px 4px 0 rgba(10, 34, 68, 0.28);
     }
     .hero h1 .line-3 {
-      font-size: 0.7em;
+      font-size: 0.52em;
       line-height: 1.2;
-      margin-top: 14px;
+      margin-top: 20px;
       letter-spacing: -0.01em;
     }
     .hero .pashto-word,
@@ -565,17 +599,18 @@
       padding: 0 0.08em;
     }
     .hero-sub {
-      max-width: 36rem;
-      margin-bottom: 24px;
-      color: #D4E2F8;
-      font-size: 1.05rem;
+      max-width: 620px;
+      margin: 0 auto 28px;
+      color: #D9E5FA;
+      font-size: 1.1rem;
       line-height: 1.65;
     }
     .hero-actions {
       display: flex;
       flex-wrap: wrap;
+      justify-content: center;
       gap: 14px;
-      margin-bottom: 22px;
+      margin-bottom: 32px;
     }
     .hero .btn-primary { box-shadow: 5px 5px 0 #FFFFFF; }
     .hero .btn-primary:hover { box-shadow: 7px 7px 0 #FFFFFF; }
@@ -586,6 +621,98 @@
       box-shadow: 5px 5px 0 var(--gold);
     }
     .hero .btn-outline:hover { background: #FFFFFF; color: var(--ink); box-shadow: 7px 7px 0 var(--gold); }
+
+    /* Hero AI prompt dock */
+    .hero-composer {
+      width: min(100%, 760px);
+      margin: 0 auto;
+      padding: 10px;
+      background: #FFFFFF;
+      color: var(--ink);
+      border: 2.5px solid var(--ink);
+      border-radius: 24px;
+      box-shadow: 8px 8px 0 var(--gold);
+      text-align: left;
+    }
+    .hero-ask-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 0 4px 0 10px;
+    }
+    .hero-ask-row > svg {
+      width: 21px; height: 21px;
+      flex-shrink: 0;
+      color: var(--brand);
+      stroke-width: 2.5;
+    }
+    .hero-ask-row input {
+      flex: 1;
+      min-width: 0;
+      border: 0;
+      outline: none;
+      background: transparent;
+      padding: 12px 2px;
+      color: var(--ink);
+      font-family: 'Plus Jakarta Sans', 'Noto Sans Arabic', sans-serif;
+      font-size: 0.98rem;
+      font-weight: 600;
+    }
+    .hero-ask-row input::placeholder { color: #8A9AB0; font-weight: 500; }
+    .hero-ask-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      flex-shrink: 0;
+      padding: 12px 18px;
+      background: var(--gold);
+      color: var(--ink);
+      border: 2.5px solid var(--ink);
+      border-radius: 15px;
+      box-shadow: 3px 3px 0 var(--ink);
+      font-family: 'Fredoka', 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 500;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+    .hero-ask-btn:hover { transform: translate(-2px, -2px); box-shadow: 5px 5px 0 var(--ink); }
+    .hero-ask-btn svg { width: 16px; height: 16px; }
+    .hero-suggestions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 7px;
+      margin-top: 8px;
+      padding: 12px 6px 2px;
+      border-top: 1.5px dashed rgba(10, 34, 68, 0.16);
+    }
+    .hero-suggestions-label {
+      font-size: 10.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #7B8DA4;
+      margin-right: 2px;
+    }
+    .hero-suggestion {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 6px 10px;
+      background: #F1F6FF;
+      color: var(--ink);
+      border: 1.5px solid #D6E2F5;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      line-height: 1.2;
+      transition: background-color 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
+    }
+    .hero-suggestion:hover {
+      background: #E3EEFF;
+      border-color: var(--brand);
+      transform: translateY(-1px);
+    }
 
     .trust-chips {
       display: flex;
@@ -1226,7 +1353,8 @@
     }
     .why-flower { width: 190px; top: 26px; left: -30px; transform: rotate(-15deg); }
     .why-arrow { width: 190px; right: 10px; bottom: 6px; transform: rotate(12deg); }
-    .why-section .section-head { margin-bottom: 44px; }
+    .why-section .section-head { margin-bottom: 46px; }
+    .why-section .section-head p { max-width: 680px; }
     .why-section .section-head h2 { color: #FFFFFF; }
     .why-section .section-head p { color: #C5D6F2; }
 
@@ -1235,6 +1363,8 @@
       grid-template-columns: repeat(3, 1fr);
       gap: 22px;
       align-items: stretch;
+      max-width: 1120px;
+      margin: 0 auto;
     }
     .why-card {
       --card-shadow: var(--brand-light);
@@ -1286,36 +1416,95 @@
     .why-card.accent-blue .why-icon { background: #BFDBFE; }
     .why-card.accent-amber .why-icon { background: var(--gold); }
     .why-card.accent-purple .why-icon { background: #DDD6FE; }
-    .why-content h3 { margin-top: 14px; font-size: 1.35rem; line-height: 1.14; color: var(--brand-dark); }
-    .why-desc { margin-top: 10px; color: #475569; font-size: 0.9rem; line-height: 1.62; }
-    .why-highlights {
-      margin-top: 16px;
-      padding-top: 14px;
+    .why-content h3 { margin-top: 16px; font-size: 1.48rem; line-height: 1.12; color: var(--brand-dark); }
+    .why-desc { margin-top: 11px; color: #475569; font-size: 0.91rem; line-height: 1.65; }
+    .why-content { margin-bottom: 20px; }
+
+    .why-preview {
+      margin-top: auto;
+      padding-top: 16px;
       border-top: 2px dashed rgba(10, 34, 68, 0.16);
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 10px;
     }
-    .why-highlight {
+    .why-board-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+    .board-chip {
+      display: inline-flex;
+      align-items: center;
+      padding: 5px 9px;
+      background: #FFFFFF;
+      border: 1.5px solid var(--ink);
+      border-radius: 8px;
+      font-size: 10.5px;
+      font-weight: 800;
+      color: var(--ink);
+      box-shadow: 2px 2px 0 rgba(10, 34, 68, 0.14);
+    }
+    .board-chip.active { background: var(--gold); }
+    .why-lang-switch { display: flex; flex-wrap: wrap; gap: 6px; }
+    .why-lang {
+      display: inline-flex;
+      align-items: center;
+      padding: 6px 11px;
+      background: #FFFFFF;
+      border: 1.5px solid var(--ink);
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+    .why-lang.active { background: var(--brand); color: #FFFFFF; box-shadow: 2px 2px 0 var(--ink); }
+    .why-lang.rtl { font-family: 'Noto Sans Arabic', 'Plus Jakarta Sans', sans-serif; font-size: 12px; }
+    .why-preview-note {
       display: flex;
-      align-items: flex-start;
-      gap: 8px;
-      font-size: 0.82rem;
-      font-weight: 600;
-      line-height: 1.45;
-      color: #1E293B;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      color: #64748B;
     }
-    .why-highlight svg {
+    .why-preview-note svg { width: 13px; height: 13px; color: var(--brand); flex-shrink: 0; }
+    .why-math { gap: 6px; }
+    .why-math-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 7px 10px;
+      background: rgba(255, 255, 255, 0.72);
+      border: 1.5px solid rgba(10, 34, 68, 0.14);
+      border-radius: 10px;
+      font-family: 'Plus Jakarta Sans', ui-monospace, monospace;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .why-math-row em {
+      font-style: normal;
+      font-size: 9px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #7B8DA4;
+      white-space: nowrap;
+    }
+    .why-math-row.final {
+      background: var(--brand);
+      border-color: var(--ink);
+      color: #FFFFFF;
+      box-shadow: 2px 2px 0 var(--ink);
+    }
+    .why-math-row.final em {
       width: 18px; height: 18px;
-      flex-shrink: 0;
-      margin-top: 1px;
-      padding: 3px;
+      display: grid;
+      place-items: center;
+      background: #34D399;
+      color: var(--ink);
       border: 1.5px solid var(--ink);
       border-radius: 50%;
-      background: #E9FBF3;
-      color: #059669;
-      stroke-width: 3;
     }
+    .why-math-row.final em svg { width: 11px; height: 11px; stroke-width: 3; }
 
     /* ---------- Compare banner ---------- */
     .compare-banner {
@@ -2044,7 +2233,9 @@
       .nav-link { padding: 8px 8px; font-size: 12px; }
     }
     @media (max-width: 1024px) {
-      .why-grid { grid-template-columns: repeat(2, 1fr); }
+      .why-grid { gap: 18px; }
+      .why-card { padding: 20px; }
+      .why-content h3 { font-size: 1.35rem; }
       .demo-flower { display: none; }
       .reviews-illustration { width: 145px; top: -12px; right: -16px; }
     }
@@ -2058,11 +2249,10 @@
       }
       .brand { justify-self: start; }
       .nav-right { justify-self: end; }
-      .hero-inner { grid-template-columns: 1fr; gap: 36px; }
-      .hero-copy { text-align: center; display: flex; flex-direction: column; align-items: center; }
+      .hero-flower, .hero-swirl, .hero-spark { display: none; }
+      .hero-inner { gap: 0; }
       .hero-sub { margin-left: auto; margin-right: auto; }
       .hero-actions, .trust-chips { justify-content: center; }
-      .hero-art { max-width: 470px; width: 100%; margin: 0 auto; min-height: 420px; }
       .hero { padding-bottom: 74px; }
       .step-card:nth-child(2) { margin-top: 0; }
       .steps-grid { gap: 18px; }
@@ -2089,7 +2279,8 @@
       .compare-banner { padding: 24px; }
       .compare-grid { grid-template-columns: 1fr; }
       .compare-card.winner { transform: none; }
-      .why-grid { grid-template-columns: 1fr; max-width: 580px; margin: 0 auto; }
+      .why-grid { grid-template-columns: 1fr; max-width: 560px; margin: 0 auto; }
+      .why-card { padding: 24px; }
       .why-card:hover { transform: translate(-2px, -2px); }
       .review-form-wrap { grid-template-columns: 1fr; max-width: 620px; }
       .form-art { min-height: 190px; padding: 22px 20px; }
@@ -2101,20 +2292,21 @@
       .section { padding: 62px 0; }
       .section-head { margin-bottom: 34px; gap: 12px; }
       .section-head p { font-size: 0.94rem; }
-      .hero { padding-top: calc(var(--header-h) + 44px); padding-bottom: 58px; }
+      .hero { padding-top: calc(var(--header-h) + 42px); padding-bottom: 56px; }
+      .hero .eyebrow { margin-bottom: 20px; }
       .hero h1 { font-size: clamp(2.55rem, 11vw, 3.4rem); }
-      .hero h1 .line-3 { font-size: 0.66em; margin-top: 12px; }
-      .hero-sub { font-size: 0.95rem; }
-      .hero-actions { flex-direction: column; width: 100%; max-width: 330px; }
+      .hero h1 .line-3 { font-size: 0.58em; margin-top: 14px; }
+      .hero-sub { font-size: 0.95rem; margin-bottom: 24px; }
+      .hero-actions { flex-direction: column; width: 100%; max-width: 330px; margin-left: auto; margin-right: auto; margin-bottom: 26px; }
       .hero-actions .btn { width: 100%; }
-      .hero-art { min-height: 340px; }
-      .hero-illustration { width: min(100%, 330px); }
-      .float-sticker { font-size: 0.7rem; padding: 6px 8px; border-width: 2px; box-shadow: 3px 3px 0 var(--ink); }
-      .sticker-a { top: 0; left: 0; }
-      .sticker-b { bottom: 15%; right: 0; }
-      .sticker-c { bottom: -2%; left: 3%; }
-      .doodle-arrow { width: 64px; height: 58px; top: 11%; right: -1%; }
-      .spark.s3 { left: 0; }
+      .hero-composer { padding: 8px; border-radius: 20px; box-shadow: 6px 6px 0 var(--gold); }
+      .hero-ask-row { gap: 6px; padding: 0 2px 0 6px; }
+      .hero-ask-row > svg { width: 18px; height: 18px; }
+      .hero-ask-row input { padding: 10px 2px; font-size: 0.88rem; }
+      .hero-ask-btn { padding: 10px 12px; font-size: 0.82rem; border-radius: 12px; }
+      .hero-suggestions { gap: 5px; padding: 10px 3px 2px; margin-top: 6px; }
+      .hero-suggestion { padding: 5px 8px; font-size: 10.5px; }
+      .why-content h3 { font-size: 1.3rem; }
       .hero-edge .wave-strip { height: 36px; mask-size: 44px 36px; -webkit-mask-size: 44px 36px; }
       .board-marquee { padding: 9px 0; }
       .marquee-group { gap: 18px; padding-right: 18px; }
@@ -2165,8 +2357,11 @@
       .brand img { height: 27px; }
       .icon-btn { width: 35px; height: 35px; border-radius: 11px; }
       .hero h1 { font-size: clamp(2.25rem, 12vw, 2.9rem); }
-      .hero .eyebrow { font-size: 0.68rem; padding: 7px 10px; }
-      .trust-chip { font-size: 0.67rem; padding: 6px 8px; }
+      .hero .eyebrow { font-size: 0.66rem; padding: 7px 10px; }
+      .hero-suggestions-label { display: none; }
+      .hero-ask-btn span { display: none; }
+      .hero-ask-btn { padding: 10px; }
+      .why-content h3 { font-size: 1.24rem; }
       .metrics-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
       .metric-card:last-child { grid-column: span 2; }
       .why-section { margin-top: 18px; margin-bottom: 44px; }
@@ -2309,10 +2504,19 @@
   <main>
     <!-- ================= 1. HERO ================= -->
     <section class="hero" aria-labelledby="heroTitle">
+      <img class="hero-flower" src="https://cdn.prod.website-files.com/66b74339fc387196ca3341f8/66c7140403f4ce1c8aa304ad_flower.svg" alt="" aria-hidden="true" />
+      <img class="hero-swirl" src="https://cdn.prod.website-files.com/66b74339fc387196ca3341f8/66d8482b48cd16dd6d585d40_arrow-swirl-2.svg" alt="" aria-hidden="true" />
+      <span class="hero-spark hs1" aria-hidden="true">✦</span>
+      <span class="hero-spark hs2" aria-hidden="true">✦</span>
+      <span class="hero-spark hs3" aria-hidden="true">✦</span>
+
       <div class="container hero-inner">
         <div class="hero-copy">
           <div class="eyebrow reveal" style="--delay: 0ms;">
-            <span>🇵🇰 Official Pakistan Curriculum AI Platform</span>
+            <span class="eyebrow-spark" aria-hidden="true">✦</span>
+            <span>Built for Pakistan's classrooms</span>
+            <span class="eyebrow-dot" aria-hidden="true"></span>
+            <span>Grade 5–FSc</span>
           </div>
 
           <h1 class="hero-title reveal" id="heroTitle" style="--delay: 80ms;">
@@ -2322,7 +2526,7 @@
           </h1>
 
           <p class="hero-sub reveal" style="--delay: 160ms;">
-            Step-by-step textbook solutions, numericals, and board exam prep for FBISE and Provincial BISE syllabi.
+            Stuck on a textbook question? Get clear, step-by-step answers built around your board's marking style — in seconds.
           </p>
 
           <div class="hero-actions reveal" style="--delay: 230ms;">
@@ -2332,32 +2536,29 @@
               <i data-lucide="arrow-right"></i>
             </a>
             <a href="#demo" class="btn btn-outline btn-lg">
-              <i data-lucide="sparkles"></i>
-              <span>Open AI Tutor</span>
+              <i data-lucide="play-circle"></i>
+              <span>See it in action</span>
             </a>
           </div>
+        </div>
 
-          <div class="trust-chips reveal" style="--delay: 300ms;">
-            <div class="trust-chip"><i data-lucide="check"></i><span>FBISE &amp; all BISEs</span></div>
-            <div class="trust-chip"><i data-lucide="check"></i><span>English, Urdu &amp; Pashto</span></div>
-            <div class="trust-chip"><i data-lucide="check"></i><span>Step-by-step Math</span></div>
-            <div class="trust-chip"><i data-lucide="check"></i><span>100% Free Forever</span></div>
+        <form class="hero-composer reveal" id="heroAsk" style="--delay: 300ms;" role="search" aria-label="Ask LamaSolve a question" novalidate>
+          <div class="hero-ask-row">
+            <i data-lucide="sparkles"></i>
+            <input type="text" id="heroAskInput" placeholder="Ask any textbook question..." aria-label="Ask any textbook question" autocomplete="off" />
+            <button type="submit" class="hero-ask-btn">
+              <span>Ask AI</span>
+              <i data-lucide="arrow-up-right"></i>
+            </button>
           </div>
-        </div>
-
-        <div class="hero-art reveal" style="--delay: 260ms;" aria-hidden="true">
-          <div class="hero-art-blob"></div>
-          <img class="hero-illustration" src="https://cdn.prod.website-files.com/66b74339fc387196ca3341f8/66d41e81b5bebfb7d648c79f_hero-illustration-v2.svg" alt="" />
-          <div class="float-sticker sticker-a">📐 2x² + 5x − 3 = 0</div>
-          <div class="float-sticker sticker-b">اردو • پښتو</div>
-          <div class="float-sticker sticker-c">✅ Step-by-Step</div>
-          <svg class="doodle-arrow" viewBox="0 0 110 80" fill="none">
-            <path d="M8 12c28 44 60 54 90 40M86 38l14 14-18 8" stroke="var(--gold)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
-          <span class="spark s1">✦</span>
-          <span class="spark s2">✦</span>
-          <span class="spark s3">✦</span>
-        </div>
+          <div class="hero-suggestions">
+            <span class="hero-suggestions-label">Try</span>
+            <button type="button" class="hero-suggestion" data-scenario="math" data-query="Solve the equation 2x² + 5x - 3 = 0 using the quadratic formula.">📐 Quadratic equation</button>
+            <button type="button" class="hero-suggestion" data-query="Explain Ohm's Law with V = IR formula and graph in Physics">⚡ Ohm's Law</button>
+            <button type="button" class="hero-suggestion" data-query="Explain Chemical Equilibrium and Le Chatelier's Principle">🧪 Le Chatelier</button>
+            <button type="button" class="hero-suggestion" data-scenario="physics_ps" data-query="د نیوټن د حرکت دویم قانون او ریاضیاتي فورمول څه دی؟">پښتو: Physics</button>
+          </div>
+        </form>
       </div>
     </section>
 
@@ -2539,153 +2740,67 @@
       <img class="why-arrow" src="https://cdn.prod.website-files.com/66b74339fc387196ca3341f8/66d8482b48cd16dd6d585d40_arrow-swirl-2.svg" alt="" aria-hidden="true" />
       <div class="container">
         <div class="section-head reveal">
-          <span class="badge"><i data-lucide="sparkles"></i><span>The Smart Choice for Pakistani Students</span></span>
+          <span class="badge"><i data-lucide="sparkles"></i><span>Built for how you actually study</span></span>
           <h2 id="whyTitle">Why Choose LamaSolve?</h2>
-          <p>Generic chatbots deliver foreign syllabi, broken math symbols, and awkward machine translations. LamaSolve is custom-engineered specifically for Matric &amp; Intermediate board success in Pakistan.</p>
+          <p>Every answer is shaped around your textbook, your language, and the way your board expects you to write — so studying feels lighter and exams feel familiar.</p>
         </div>
 
         <div class="why-grid">
           <article class="why-card reveal" style="--delay: 0ms;">
             <div class="why-top">
-              <span class="why-badge">FBISE &amp; Provincial Boards</span>
+              <span class="why-badge">Your Board, Built In</span>
               <div class="why-icon"><i data-lucide="book-open"></i></div>
             </div>
             <div class="why-content">
-              <h3>100% Pakistan Curriculum Aligned</h3>
-              <p class="why-desc">Unlike generic international tools, LamaSolve is trained specifically on official textbook curricula of Federal Board (FBISE), Punjab (PCTB), KPK, Sindh (STBB), and Balochistan (BTBB). Solves exact board textbook exercises and past paper numerical problems.</p>
+              <h3>Your syllabus, not a random answer from the internet.</h3>
+              <p class="why-desc">LamaSolve is trained on official textbooks and past papers across Pakistan — so every numerical and theory answer lands in the format your examiner expects.</p>
             </div>
-            <div class="why-highlights">
-              <div class="why-highlight"><i data-lucide="check"></i><span>Matches FBISE &amp; all Provincial BISEs</span></div>
-              <div class="why-highlight"><i data-lucide="check"></i><span>Past paper numerical formats</span></div>
-              <div class="why-highlight"><i data-lucide="check"></i><span>All classes from primary to college &amp; entry tests</span></div>
+            <div class="why-preview">
+              <div class="why-board-chips">
+                <span class="board-chip active">FBISE</span>
+                <span class="board-chip">Punjab</span>
+                <span class="board-chip">KPK</span>
+                <span class="board-chip">Sindh</span>
+                <span class="board-chip">Balochistan</span>
+              </div>
+              <p class="why-preview-note"><i data-lucide="layers"></i>Textbook exercises &amp; past-paper patterns</p>
             </div>
           </article>
 
           <article class="why-card accent-emerald reveal" style="--delay: 70ms;">
             <div class="why-top">
-              <span class="why-badge">English • اردو • پښتو</span>
+              <span class="why-badge">Speaks Your Language</span>
               <div class="why-icon"><i data-lucide="languages"></i></div>
             </div>
             <div class="why-content">
-              <h3>True Trilingual Auto-Detection</h3>
-              <p class="why-desc">Ask your question in English, Urdu (اردو), or Pashto (پښتو). LamaSolve auto-detects your native language in real time with zero language mixing, outputting natural phrases and authentic scientific terminology.</p>
+              <h3>Ask in the language you think in.</h3>
+              <p class="why-desc">English, Urdu, or Pashto — LamaSolve detects it instantly and answers in the same language. No awkward mixing, no translations that lose the meaning.</p>
             </div>
-            <div class="why-highlights">
-              <div class="why-highlight"><i data-lucide="check"></i><span>Zero awkward language mixing</span></div>
-              <div class="why-highlight"><i data-lucide="check"></i><span>Authentic Urdu &amp; Pashto script</span></div>
-              <div class="why-highlight"><i data-lucide="check"></i><span>Real-time auto language detection</span></div>
+            <div class="why-preview">
+              <div class="why-lang-switch">
+                <span class="why-lang active">English</span>
+                <span class="why-lang rtl">اردو</span>
+                <span class="why-lang rtl">پښتو</span>
+              </div>
+              <p class="why-preview-note"><i data-lucide="sparkles"></i>Detected automatically from your question</p>
             </div>
           </article>
 
           <article class="why-card accent-blue reveal" style="--delay: 140ms;">
             <div class="why-top">
-              <span class="why-badge">Distraction-Free Steps</span>
+              <span class="why-badge">Clear By Design</span>
               <div class="why-icon"><i data-lucide="check-circle-2"></i></div>
             </div>
             <div class="why-content">
-              <h3>Anti-Bloat Step-by-Step Math</h3>
-              <p class="why-desc">Strict formatting constraints ensure mathematical solutions are clean and readable. No broken LaTeX notation ($$), no conversational clutter ("Let us start with..."), and no confusing "Step 1" labels.</p>
+              <h3>Math that reads like a textbook, not a robot.</h3>
+              <p class="why-desc">No walls of text or broken symbols. Each working step sits on its own line, with plain notation and a final answer you can write straight into your paper.</p>
             </div>
-            <div class="why-highlights">
-              <div class="why-highlight"><i data-lucide="check"></i><span>Plain notation (no LaTeX bugs)</span></div>
-              <div class="why-highlight"><i data-lucide="check"></i><span>Each working step on a new line</span></div>
-              <div class="why-highlight"><i data-lucide="check"></i><span>Clean final answer summary</span></div>
-            </div>
-          </article>
-
-          <article class="why-card accent-amber reveal" style="--delay: 0ms;">
-            <div class="why-top">
-              <span class="why-badge">Personalized Study</span>
-              <div class="why-icon"><i data-lucide="zap"></i></div>
-            </div>
-            <div class="why-content">
-              <h3>5 Pedagogical Learning Modes</h3>
-              <p class="why-desc">Choose how you learn best: Concept Explanation for deep theory, Guiding Hints for step-by-step clues, Step-by-Step Numerical Solvers, Board Exam Past Papers, or Interactive Chapter Quizzes.</p>
-            </div>
-            <div class="why-highlights">
-              <div class="why-highlight"><i data-lucide="check"></i><span>Guiding hint-by-hint clues</span></div>
-              <div class="why-highlight"><i data-lucide="check"></i><span>Past board examination drill</span></div>
-              <div class="why-highlight"><i data-lucide="check"></i><span>Instant self-test chapter quizzes</span></div>
+            <div class="why-preview why-math">
+              <div class="why-math-row"><span>2x² + 5x − 3 = 0</span><em>Given</em></div>
+              <div class="why-math-row"><span>(2x − 1)(x + 3) = 0</span><em>Factors</em></div>
+              <div class="why-math-row final"><span>x = 1/2 or x = −3</span><em><i data-lucide="check"></i></em></div>
             </div>
           </article>
-
-          <article class="why-card accent-purple reveal" style="--delay: 70ms;">
-            <div class="why-top">
-              <span class="why-badge">Snap &amp; Solve</span>
-              <div class="why-icon"><i data-lucide="camera"></i></div>
-            </div>
-            <div class="why-content">
-              <h3>Visual Camera &amp; Diagram Solver</h3>
-              <p class="why-desc">Capture or upload textbook problems, handwritten notebook numericals, physics circuits, or biology cell diagrams directly from your phone. Our visual engine extracts the question and provides instant guidance.</p>
-            </div>
-            <div class="why-highlights">
-              <div class="why-highlight"><i data-lucide="check"></i><span>Direct smartphone camera snap</span></div>
-              <div class="why-highlight"><i data-lucide="check"></i><span>Circuit &amp; diagram reasoning</span></div>
-              <div class="why-highlight"><i data-lucide="check"></i><span>Handwritten math recognition</span></div>
-            </div>
-          </article>
-
-          <article class="why-card accent-emerald reveal" style="--delay: 140ms;">
-            <div class="why-top">
-              <span class="why-badge">Zero Subscription Fees</span>
-              <div class="why-icon"><i data-lucide="shield-check"></i></div>
-            </div>
-            <div class="why-content">
-              <h3>100% Free for Pakistani Students</h3>
-              <p class="why-desc">High-quality education should never be gated behind costly Rs 10,000/month academy tuition fees. LamaSolve is completely free for every student across Pakistan across all classes and exam preparations.</p>
-            </div>
-            <div class="why-highlights">
-              <div class="why-highlight"><i data-lucide="check"></i><span>Zero subscription or hidden fees</span></div>
-              <div class="why-highlight"><i data-lucide="check"></i><span>Instant 24/7 unlimited access</span></div>
-              <div class="why-highlight"><i data-lucide="check"></i><span>No credit card required</span></div>
-            </div>
-          </article>
-        </div>
-
-        <div class="compare-banner reveal">
-          <div class="compare-head">
-            <span class="compare-overline">Clear Value Comparison</span>
-            <h3>LamaSolve vs Traditional Academies vs Generic AI</h3>
-            <p>Why thousands of students across FBISE, Punjab, KPK, Sindh, and Balochistan choose LamaSolve over stressful coaching centers.</p>
-          </div>
-
-          <div class="compare-grid">
-            <div class="compare-card">
-              <h4>Traditional Academies</h4>
-              <ul class="compare-list">
-                <li><span>✕</span><span>Rs 5,000–15,000 monthly tuition fees</span></li>
-                <li><span>✕</span><span>Fixed schedules &amp; commute hassle</span></li>
-                <li><span>✕</span><span>Limited 1-on-1 doubt time</span></li>
-              </ul>
-            </div>
-
-            <div class="compare-card amber">
-              <h4>Generic Chatbots</h4>
-              <ul class="compare-list">
-                <li><span>✕</span><span>Foreign UK/US textbook mismatch</span></li>
-                <li><span>✕</span><span>Broken LaTeX formatting ($$) on mobile</span></li>
-                <li><span>✕</span><span>Awkward language mixing in Urdu &amp; Pashto</span></li>
-              </ul>
-            </div>
-
-            <div class="compare-card winner">
-              <h4>LamaSolve AI Tutor</h4>
-              <ul class="compare-list">
-                <li><span>✓</span><span>100% Free for every Pakistani student</span></li>
-                <li><span>✓</span><span>FBISE &amp; Provincial textbook board aligned</span></li>
-                <li><span>✓</span><span>Pure English, Urdu &amp; Pashto auto-detect</span></li>
-                <li><span>✓</span><span>Anti-bloat clean step-by-step math solver</span></li>
-              </ul>
-            </div>
-          </div>
-
-          <div class="compare-footer">
-            <span>Empowering students everywhere with instant, syllabus-accurate tutoring.</span>
-            <div class="compare-actions">
-              <a href="#demo" class="btn btn-white btn-sm">Start Learning Free</a>
-              <a href="#demo" class="btn btn-glass btn-sm">Open AI Tutor</a>
-            </div>
-          </div>
         </div>
       </div>
     </section>
@@ -3564,6 +3679,43 @@
             });
           });
         }
+
+        var heroAsk = $('#heroAsk');
+        var heroAskInput = $('#heroAskInput');
+        function sendHeroQuestion(value, scenarioId) {
+          var query = String(value || '').trim();
+          if (!query) return;
+          if (heroAskInput) heroAskInput.value = query;
+          if (scenarioId) {
+            var targetTab = $('.demo-tab[data-id="' + scenarioId + '"]');
+            if (targetTab) targetTab.click();
+          }
+          if (quickInput) quickInput.value = query;
+          var demo = $('#demo');
+          if (demo) {
+            var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            demo.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
+          }
+          setTimeout(function () {
+            if (quickInput) quickInput.focus({ preventScroll: true });
+          }, 650);
+        }
+        if (heroAsk) {
+          heroAsk.addEventListener('submit', function (e) {
+            e.preventDefault();
+            var value = heroAskInput ? heroAskInput.value : '';
+            if (!value.trim()) {
+              if (heroAskInput) heroAskInput.focus();
+              return;
+            }
+            sendHeroQuestion(value);
+          });
+        }
+        $$('.hero-suggestion').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            sendHeroQuestion(btn.getAttribute('data-query') || '', btn.getAttribute('data-scenario'));
+          });
+        });
       }
 
       /* ---------- Review form ---------- */
