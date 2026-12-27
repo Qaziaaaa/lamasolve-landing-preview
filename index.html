@@ -497,13 +497,18 @@
     .hero-inner {
       position: relative;
       z-index: 2;
-      display: grid;
-      grid-template-columns: 1.02fr 0.98fr;
-      gap: 34px;
+      display: flex;
+      flex-direction: column;
       align-items: center;
-      max-width: 1240px;
+      gap: 0;
+      max-width: 1080px;
     }
-    .hero-copy { text-align: left; }
+    .hero-copy {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
 
     .hero .eyebrow {
       display: inline-flex;
@@ -566,7 +571,7 @@
     }
     .hero-sub {
       max-width: 36rem;
-      margin-bottom: 24px;
+      margin: 0 auto 24px;
       color: #D4E2F8;
       font-size: 1.05rem;
       line-height: 1.65;
@@ -574,6 +579,7 @@
     .hero-actions {
       display: flex;
       flex-wrap: wrap;
+      justify-content: center;
       gap: 14px;
       margin-bottom: 22px;
     }
@@ -2343,20 +2349,6 @@
             <div class="trust-chip"><i data-lucide="check"></i><span>Step-by-step Math</span></div>
             <div class="trust-chip"><i data-lucide="check"></i><span>100% Free Forever</span></div>
           </div>
-        </div>
-
-        <div class="hero-art reveal" style="--delay: 260ms;" aria-hidden="true">
-          <div class="hero-art-blob"></div>
-          <img class="hero-illustration" src="https://cdn.prod.website-files.com/66b74339fc387196ca3341f8/66d41e81b5bebfb7d648c79f_hero-illustration-v2.svg" alt="" />
-          <div class="float-sticker sticker-a">📐 2x² + 5x − 3 = 0</div>
-          <div class="float-sticker sticker-b">اردو • پښتو</div>
-          <div class="float-sticker sticker-c">✅ Step-by-Step</div>
-          <svg class="doodle-arrow" viewBox="0 0 110 80" fill="none">
-            <path d="M8 12c28 44 60 54 90 40M86 38l14 14-18 8" stroke="var(--gold)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
-          <span class="spark s1">✦</span>
-          <span class="spark s2">✦</span>
-          <span class="spark s3">✦</span>
         </div>
       </div>
     </section>
