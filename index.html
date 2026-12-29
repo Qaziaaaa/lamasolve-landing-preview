@@ -1323,6 +1323,13 @@
       stroke-width: 3;
     }
 
+    /* ---------- Compare section ---------- */
+    .compare-section {
+      position: relative;
+      padding: 0 0 72px;
+    }
+    .compare-section .compare-banner { margin-top: 0; }
+
     /* ---------- Compare banner ---------- */
     .compare-banner {
       position: relative;
@@ -2092,6 +2099,7 @@
       .metrics-grid { grid-template-columns: repeat(3, 1fr); }
       .metric-card:nth-child(4), .metric-card:nth-child(5) { grid-column: span 1; }
       .why-section { width: calc(100% - 20px); border-radius: 36px; padding: 62px 0 54px; }
+      .compare-section { padding-bottom: 48px; }
       .compare-banner { padding: 24px; }
       .compare-grid { grid-template-columns: 1fr; }
       .compare-card.winner { transform: none; }
@@ -3666,12 +3674,16 @@
             </div>
           </article>
         </div>
+      </div>
+    </section>
 
-        <!-- Creative 3D Comparison -->
+    <!-- ================= 3B. LAMASOLVE VS TRADITIONAL LEARNING ================= -->
+    <section id="compare" class="compare-section" aria-labelledby="compareTitle">
+      <div class="container">
         <div class="compare-banner reveal">
           <div class="compare-head">
             <span class="compare-overline">Side-by-Side Comparison</span>
-            <h3>LamaSolve vs Traditional Learning vs Generic AI</h3>
+            <h3 id="compareTitle">LamaSolve vs Traditional Learning vs Generic AI</h3>
             <p>See why KP students study faster without expensive academies or mismatched chatbots.</p>
           </div>
 
