@@ -1196,7 +1196,7 @@
     .why-section {
       width: calc(100% - 32px);
       max-width: 1400px;
-      margin: 26px auto 66px;
+      margin: 26px auto 44px;
       padding: 76px 0 66px;
       background: var(--brand-dark);
       color: #FFFFFF;
@@ -1324,9 +1324,17 @@
     }
 
     /* ---------- Compare section ---------- */
+    .section-divider {
+      width: min(1100px, calc(100% - 48px));
+      height: 2.5px;
+      margin: 0 auto;
+      background: var(--ink);
+      opacity: 0.22;
+      border-radius: 999px;
+    }
     .compare-section {
       position: relative;
-      padding: 24px 0 72px;
+      padding: 44px 0 72px;
     }
     .compare-section .compare-banner {
       margin-top: 0;
@@ -3683,6 +3691,8 @@
         </div>
       </div>
     </section>
+
+    <div class="section-divider" aria-hidden="true"></div>
 
     <!-- ================= 3B. LAMASOLVE VS TRADITIONAL LEARNING ================= -->
     <section id="compare" class="compare-section" aria-labelledby="compareTitle">
