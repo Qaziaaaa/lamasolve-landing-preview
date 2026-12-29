@@ -3333,6 +3333,364 @@
       .hero-side-left { top: calc(var(--header-h) + 4px); left: -8px; width: 130px; opacity: 0.55; }
       .hero-side-right { bottom: -8px; right: -8px; width: 110px; opacity: 0.55; }
     }
+
+    /* =====================================================================
+       SIDE-PEEK SHOWCASE CAROUSEL (Matches Reference Layout + 3D Brand)
+       ===================================================================== */
+    .showcase-section {
+      background: var(--bg);
+      padding: 68px 0 74px;
+      overflow: hidden;
+    }
+    .showcase-section .section-head {
+      margin-bottom: 36px;
+    }
+    .showcase-wrap {
+      width: 100%;
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 20px;
+      position: relative;
+    }
+    .showcase-stage {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      perspective: 1400px;
+    }
+    .carousel-viewport {
+      width: 100%;
+      overflow: hidden;
+      padding: 16px 0 22px;
+      -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 12%, #000 88%, transparent 100%);
+      mask-image: linear-gradient(to right, transparent 0%, #000 12%, #000 88%, transparent 100%);
+    }
+    .carousel-track {
+      position: relative;
+      width: 100%;
+      height: 430px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .showcase-card {
+      position: absolute;
+      width: min(74vw, 680px);
+      background: #FFFFFF;
+      color: #0A1D3B;
+      border: 2.5px solid #0A1D3B;
+      border-radius: 26px;
+      overflow: hidden;
+      box-shadow: 8px 8px 0 #486D82;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+                  opacity 0.45s ease,
+                  filter 0.45s ease,
+                  box-shadow 0.45s ease;
+      transform: translateX(0) scale(0.75);
+      opacity: 0;
+      pointer-events: none;
+      z-index: 1;
+      will-change: transform, opacity;
+    }
+    .showcase-card.is-active {
+      transform: translateX(0) scale(1);
+      opacity: 1;
+      filter: none;
+      pointer-events: auto;
+      z-index: 3;
+      box-shadow: 8px 8px 0 #486D82;
+    }
+    .showcase-card.is-prev {
+      transform: translateX(-78%) scale(0.82) rotateY(8deg);
+      opacity: 0.42;
+      filter: blur(1.5px);
+      pointer-events: auto;
+      cursor: pointer;
+      z-index: 2;
+      box-shadow: 5px 5px 0 #486D82;
+    }
+    .showcase-card.is-next {
+      transform: translateX(78%) scale(0.82) rotateY(-8deg);
+      opacity: 0.42;
+      filter: blur(1.5px);
+      pointer-events: auto;
+      cursor: pointer;
+      z-index: 2;
+      box-shadow: 5px 5px 0 #486D82;
+    }
+    .showcase-card.is-prev:hover,
+    .showcase-card.is-next:hover {
+      opacity: 0.65;
+      filter: blur(0.4px);
+    }
+
+    /* Top media stage (drop real <img> screenshot here easily) */
+    .showcase-media {
+      background: linear-gradient(155deg, #DCE7EE 0%, #EBF1F5 55%, #D3E1EC 100%);
+      padding: 24px 28px;
+      border-bottom: 2.5px solid #0A1D3B;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 315px;
+    }
+    .shot-img {
+      width: 100%;
+      height: 280px;
+      object-fit: cover;
+      border-radius: 14px;
+      border: 2px solid #0A1D3B;
+      display: block;
+    }
+    .shot-frame {
+      width: 100%;
+      max-width: 560px;
+      background: #FFFFFF;
+      border: 2.5px solid #0A1D3B;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 6px 6px 0 #0A1D3B;
+    }
+    .shot-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 14px;
+      background: #102A53;
+      color: #FFFFFF;
+      border-bottom: 2px solid #0A1D3B;
+    }
+    .shot-dots { display: inline-flex; gap: 5px; }
+    .shot-dots i {
+      width: 9px; height: 9px;
+      border-radius: 50%;
+      background: #83A7BB;
+      display: block;
+    }
+    .shot-dots i:nth-child(2) { background: #FFFFFF; }
+    .shot-dots i:nth-child(3) { background: #486D82; }
+    .shot-url {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #E2ECF3;
+      letter-spacing: 0.01em;
+    }
+    .shot-tag-mini {
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: #FFFFFF;
+      color: #0A1D3B;
+      font-size: 10px;
+      font-weight: 800;
+    }
+    .shot-body {
+      padding: 18px 20px;
+      display: grid;
+      gap: 10px;
+      color: #0A1D3B;
+      background: #FFFFFF;
+    }
+    .shot-body[dir="rtl"] {
+      font-family: 'Noto Sans Arabic', 'Plus Jakarta Sans', sans-serif;
+      text-align: right;
+    }
+    .shot-q {
+      padding: 10px 13px;
+      background: #EBF1F5;
+      border: 2px solid #0A1D3B;
+      border-radius: 10px;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #0A1D3B;
+    }
+    .shot-lines { display: grid; gap: 6px; }
+    .shot-line {
+      padding: 7px 12px;
+      background: #F4F7FA;
+      border-left: 3.5px solid #486D82;
+      border-radius: 0 8px 8px 0;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #1C334C;
+    }
+    .shot-body[dir="rtl"] .shot-line {
+      border-left: 0;
+      border-right: 3.5px solid #486D82;
+      border-radius: 8px 0 0 8px;
+      line-height: 1.7;
+    }
+    .shot-ans {
+      padding: 9px 13px;
+      background: #102A53;
+      color: #FFFFFF;
+      border-radius: 10px;
+      font-size: 12.5px;
+      font-weight: 800;
+      letter-spacing: 0.01em;
+    }
+
+    /* Clean bottom bar (matches reference screenshot) */
+    .showcase-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 16px 22px;
+      background: #FFFFFF;
+    }
+    .showcase-title-group h3 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #0A1D3B;
+      margin: 0 0 2px;
+    }
+    .showcase-sub {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #486D82;
+    }
+    .showcase-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: #EBF1F5;
+      color: #0A1D3B;
+      border: 2px solid #0A1D3B;
+      font-size: 0.78rem;
+      font-weight: 800;
+      white-space: nowrap;
+      box-shadow: 2px 2px 0 #486D82;
+    }
+    .showcase-pill svg {
+      width: 14px;
+      height: 14px;
+      color: #102A53;
+    }
+
+    /* Floating circular arrow buttons */
+    .carousel-arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 6;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: #FFFFFF;
+      color: #0A1D3B;
+      border: 2.5px solid #0A1D3B;
+      box-shadow: 4px 4px 0 #486D82;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease, color 0.18s ease;
+    }
+    .carousel-arrow:hover {
+      background: #102A53;
+      color: #FFFFFF;
+      transform: translateY(-50%) scale(1.06);
+      box-shadow: 5px 5px 0 #0A1D3B;
+    }
+    .carousel-arrow:active {
+      transform: translateY(-50%) scale(0.96);
+    }
+    .carousel-arrow svg { width: 20px; height: 20px; stroke-width: 2.4; }
+    .carousel-prev { left: max(10px, calc(50% - 410px)); }
+    .carousel-next { right: max(10px, calc(50% - 410px)); }
+
+    /* Pagination dots */
+    .carousel-dots {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      margin-top: 10px;
+    }
+    .carousel-dot {
+      width: 10px;
+      height: 10px;
+      padding: 0;
+      border-radius: 999px;
+      border: 2px solid #0A1D3B;
+      background: #FFFFFF;
+      transition: width 0.25s ease, background-color 0.25s ease;
+    }
+    .carousel-dot.is-active {
+      width: 28px;
+      background: #102A53;
+    }
+
+    /* Dark mode support */
+    .dark .showcase-card {
+      background: #0F213B;
+      color: #FFFFFF;
+      border-color: #83A7BB;
+      box-shadow: 8px 8px 0 #486D82;
+    }
+    .dark .showcase-media {
+      background: linear-gradient(155deg, #0B192E 0%, #142A48 100%);
+      border-bottom-color: #83A7BB;
+    }
+    .dark .showcase-footer {
+      background: #0F213B;
+    }
+    .dark .showcase-title-group h3 {
+      color: #FFFFFF;
+    }
+    .dark .showcase-sub {
+      color: #83A7BB;
+    }
+    .dark .showcase-pill {
+      background: #FFFFFF;
+      color: #0A1D3B;
+      border-color: #FFFFFF;
+      box-shadow: 2px 2px 0 #486D82;
+    }
+    .dark .carousel-arrow {
+      background: #FFFFFF;
+      color: #0A1D3B;
+      border-color: #FFFFFF;
+      box-shadow: 4px 4px 0 #486D82;
+    }
+    .dark .carousel-arrow:hover {
+      background: #83A7BB;
+      color: #0A1D3B;
+      border-color: #83A7BB;
+    }
+    .dark .carousel-dot {
+      border-color: #83A7BB;
+      background: transparent;
+    }
+    .dark .carousel-dot.is-active {
+      background: #FFFFFF;
+      border-color: #FFFFFF;
+    }
+
+    @media (max-width: 900px) {
+      .showcase-card { width: min(82vw, 560px); }
+      .showcase-card.is-prev { transform: translateX(-86%) scale(0.8); }
+      .showcase-card.is-next { transform: translateX(86%) scale(0.8); }
+      .carousel-prev { left: 8px; }
+      .carousel-next { right: 8px; }
+    }
+    @media (max-width: 640px) {
+      .carousel-track { height: 420px; }
+      .showcase-card { width: calc(100% - 28px); }
+      .showcase-card.is-prev,
+      .showcase-card.is-next { opacity: 0; pointer-events: none; }
+      .carousel-viewport { -webkit-mask-image: none; mask-image: none; }
+      .showcase-media { padding: 16px; min-height: 295px; }
+      .shot-body { padding: 14px; }
+      .showcase-footer { padding: 14px 16px; }
+      .showcase-title-group h3 { font-size: 1.05rem; }
+      .carousel-arrow { width: 40px; height: 40px; }
+      .carousel-prev { left: 4px; }
+      .carousel-next { right: 4px; }
+    }
+
   </style>
 </head>
 <body id="top">
@@ -3522,114 +3880,184 @@
       </div>
     </div>
 
-    <!-- ================= 2. INTERACTIVE DEMO ================= -->
-    <section id="demo" class="section demo-section" aria-labelledby="demoTitle">
+    <!-- ================= 2. EXPERIENCE LAMASOLVE (SIDE-PEEK CAROUSEL) ================= -->
+    <section id="demo" class="section showcase-section" aria-labelledby="demoTitle">
       <div class="container">
         <div class="section-head reveal">
-          <span class="badge"><i data-lucide="sparkles"></i><span>Live Preview</span></span>
+          <span class="badge"><i data-lucide="sparkles"></i><span>Product Preview</span></span>
           <h2 id="demoTitle">Experience LamaSolve in Action</h2>
-          <p>Tap any KP textbook scenario below to see clean, step-by-step solutions in English, Pashto, or Urdu.</p>
+          <p>Swipe or click through previews of the LamaSolve learning workspace built for KP students.</p>
         </div>
+      </div>
 
-        <div class="demo-shell reveal" style="--delay: 90ms;">
-          <div class="demo-window">
-            <div class="demo-titlebar">
-              <div class="title-left">
-                <div class="traffic" aria-hidden="true"><span></span><span></span><span></span></div>
-                <div class="demo-title">
-                  <i data-lucide="graduation-cap"></i>
-                  <span>LamaSolve AI Demo</span>
-                </div>
-              </div>
-              <div class="demo-actions">
-                <button type="button" class="demo-btn" id="copyBtn" title="Copy solution to clipboard">
-                  <i data-lucide="copy" id="copyIcon"></i>
-                  <span id="copyLabel">Copy Steps</span>
-                </button>
-                <button type="button" class="demo-btn" id="voiceBtn" title="Listen to explanation">
-                  <i data-lucide="volume-2" id="voiceIcon"></i>
-                  <span id="voiceLabel">Voice</span>
-                </button>
-                <span class="demo-hint">KP Syllabus Preview</span>
-              </div>
-            </div>
+      <div class="showcase-wrap reveal" style="--delay: 80ms;" id="showcaseCarousel" role="region" aria-roledescription="carousel" aria-label="LamaSolve app previews">
+        <div class="showcase-stage">
+          <button type="button" class="carousel-arrow carousel-prev" id="carouselPrev" aria-label="Previous preview">
+            <i data-lucide="arrow-left"></i>
+          </button>
 
-            <div class="demo-tabs" id="demoTabs" role="tablist" aria-label="Demo scenarios"></div>
+          <div class="carousel-viewport" id="carouselViewport">
+            <div class="carousel-track" id="carouselTrack">
 
-            <div class="demo-body">
-              <div class="demo-context">
-                <div class="context-left" id="demoContextLeft"></div>
-                <div class="context-right" id="demoContextRight"></div>
-              </div>
-
-              <div class="question-card">
-                <div class="question-top">
-                  <div class="student">
-                    <div class="student-avatar" id="studentInitial"></div>
-                    <span class="student-name" id="studentName"></span>
-                  </div>
-                  <span class="textbook-pill"><i data-lucide="camera"></i>KPTBB</span>
-                </div>
-                <p class="question-text" id="questionText"></p>
-              </div>
-
-              <div class="solution-card">
-                <div class="solution-head">
-                  <div class="solution-head-left">
-                    <i data-lucide="sparkles"></i>
-                    <span>Solution:</span>
-                  </div>
-                  <span class="solution-note">Plain notation · No bloat</span>
-                </div>
-
-                <div class="steps-container" id="solutionSteps"></div>
-
-                <div class="final-answer" id="finalAnswer"></div>
-
-                <div class="tools">
-                  <div class="tools-row">
-                    <span class="tools-label">Tools:</span>
-                    <button type="button" class="tool-btn" data-followup="simpler">
-                      <i data-lucide="lightbulb"></i><span>Explain Simpler</span>
-                    </button>
-                    <button type="button" class="tool-btn" data-followup="quiz">
-                      <i data-lucide="target"></i><span>Self-Check Quiz</span>
-                    </button>
-                    <button type="button" class="tool-btn" data-followup="pastPaper">
-                      <i data-lucide="file-text"></i><span>Past Paper</span>
-                    </button>
-                  </div>
-
-                  <div class="followup-wrap" id="followupWrap">
-                    <div class="followup-card" id="followupCard"></div>
+              <!-- Slide 1: Swap .shot-mockup with <img src="your-screenshot.png" alt="Math Solver" class="shot-img" /> anytime -->
+              <article class="showcase-card is-active" data-index="0" aria-hidden="false">
+                <div class="showcase-media">
+                  <div class="shot-frame">
+                    <div class="shot-bar">
+                      <span class="shot-dots"><i></i><i></i><i></i></span>
+                      <span class="shot-url">LamaSolve · Math Solver</span>
+                      <span class="shot-tag-mini">EN</span>
+                    </div>
+                    <div class="shot-body">
+                      <div class="shot-q">Solve 2x² + 5x − 3 = 0 using the quadratic formula.</div>
+                      <div class="shot-lines">
+                        <div class="shot-line">a = 2, b = 5, c = −3</div>
+                        <div class="shot-line">x = [−5 ± √(25 + 24)] / 4</div>
+                        <div class="shot-line">x = (−5 ± 7) / 4</div>
+                      </div>
+                      <div class="shot-ans">Solution Set: { 1/2, −3 }</div>
+                    </div>
                   </div>
                 </div>
-              </div>
-
-              <form class="quick-ask" id="quickAsk" novalidate>
-                <div class="quick-ask-field">
-                  <i data-lucide="search"></i>
-                  <input type="text" id="quickInput" placeholder="Ask any KP textbook numerical or question..." aria-label="Ask any KP textbook numerical or question" />
+                <div class="showcase-footer">
+                  <div class="showcase-title-group">
+                    <h3>Step-by-Step Math Solver</h3>
+                    <span class="showcase-sub">BISE Swat • Class 10</span>
+                  </div>
+                  <span class="showcase-pill"><span>Algebra</span><i data-lucide="arrow-up-right"></i></span>
                 </div>
-                <div class="quick-ask-actions">
-                  <button type="button" class="camera-btn" title="Upload photo of textbook problem" aria-label="Upload photo of textbook problem">
-                    <i data-lucide="camera"></i>
-                  </button>
-                  <button type="submit" class="btn btn-primary">
-                    <i data-lucide="sparkles"></i>
-                    <span>Solve in Tutor</span>
-                  </button>
-                </div>
-              </form>
+              </article>
 
-              <div class="try-queries">
-                <span class="try-label">Try:</span>
-                <button type="button" class="query-chip" data-query="Explain Ohm's Law with V = IR formula and graph in Physics">Physics: Ohm's Law</button>
-                <button type="button" class="query-chip" data-query="Explain Chemical Equilibrium and Le Chatelier's Principle">Chemistry: Le Chatelier</button>
-                <button type="button" class="query-chip" data-query="د پروټین جوړښت او امینو اسیدونو لنډیز په پښتو کې بیان کړئ">Biology: په پښتو کې</button>
-              </div>
+              <!-- Slide 2 -->
+              <article class="showcase-card" data-index="1" aria-hidden="true">
+                <div class="showcase-media">
+                  <div class="shot-frame">
+                    <div class="shot-bar">
+                      <span class="shot-dots"><i></i><i></i><i></i></span>
+                      <span class="shot-url">LamaSolve · Physics Tutor</span>
+                      <span class="shot-tag-mini">پښتو</span>
+                    </div>
+                    <div class="shot-body" dir="rtl" lang="ps">
+                      <div class="shot-q">د نیوټن د حرکت دویم قانون او فورمول څه دی؟</div>
+                      <div class="shot-lines">
+                        <div class="shot-line">شتاب د قوې سره مستقیم متناسب دی</div>
+                        <div class="shot-line">او د ماس سره معکوس متناسب دی</div>
+                        <div class="shot-line">F = m × a</div>
+                      </div>
+                      <div class="shot-ans">د قوې واحد نیوټن (N) دی</div>
+                    </div>
+                  </div>
+                </div>
+                <div class="showcase-footer">
+                  <div class="showcase-title-group">
+                    <h3>Pashto Physics Tutor</h3>
+                    <span class="showcase-sub">BISE Peshawar • Class 9</span>
+                  </div>
+                  <span class="showcase-pill"><span>Physics</span><i data-lucide="arrow-up-right"></i></span>
+                </div>
+              </article>
+
+              <!-- Slide 3 -->
+              <article class="showcase-card" data-index="2" aria-hidden="true">
+                <div class="showcase-media">
+                  <div class="shot-frame">
+                    <div class="shot-bar">
+                      <span class="shot-dots"><i></i><i></i><i></i></span>
+                      <span class="shot-url">LamaSolve · Chemistry</span>
+                      <span class="shot-tag-mini">اردو</span>
+                    </div>
+                    <div class="shot-body" dir="rtl" lang="ur">
+                      <div class="shot-q">آئیونک اور کوویلینٹ بانڈ کا بنیادی فرق لکھیں۔</div>
+                      <div class="shot-lines">
+                        <div class="shot-line">آئیونک: الیکٹران کا مکمل تبادلہ (NaCl)</div>
+                        <div class="shot-line">کوویلینٹ: الیکٹران کا اشتراک (H2O)</div>
+                        <div class="shot-line">آئیونک مرکبات کے میلٹنگ پوائنٹس زیادہ</div>
+                      </div>
+                      <div class="shot-ans">مکمل بورڈ اسٹائل وضاحت</div>
+                    </div>
+                  </div>
+                </div>
+                <div class="showcase-footer">
+                  <div class="showcase-title-group">
+                    <h3>Urdu Chemistry Notes</h3>
+                    <span class="showcase-sub">BISE Abbottabad • Class 10</span>
+                  </div>
+                  <span class="showcase-pill"><span>Chemistry</span><i data-lucide="arrow-up-right"></i></span>
+                </div>
+              </article>
+
+              <!-- Slide 4 -->
+              <article class="showcase-card" data-index="3" aria-hidden="true">
+                <div class="showcase-media">
+                  <div class="shot-frame">
+                    <div class="shot-bar">
+                      <span class="shot-dots"><i></i><i></i><i></i></span>
+                      <span class="shot-url">LamaSolve · Biology Hints</span>
+                      <span class="shot-tag-mini">EN</span>
+                    </div>
+                    <div class="shot-body">
+                      <div class="shot-q">List the 4 main stages of Mitosis in order.</div>
+                      <div class="shot-lines">
+                        <div class="shot-line">Prophase → Chromosomes condense</div>
+                        <div class="shot-line">Metaphase → Align at the center</div>
+                        <div class="shot-line">Anaphase → Pull apart to poles</div>
+                      </div>
+                      <div class="shot-ans">Memory Key: P · M · A · T</div>
+                    </div>
+                  </div>
+                </div>
+                <div class="showcase-footer">
+                  <div class="showcase-title-group">
+                    <h3>Guided Biology Hints</h3>
+                    <span class="showcase-sub">BISE Mardan • Class 11</span>
+                  </div>
+                  <span class="showcase-pill"><span>Biology</span><i data-lucide="arrow-up-right"></i></span>
+                </div>
+              </article>
+
+              <!-- Slide 5 -->
+              <article class="showcase-card" data-index="4" aria-hidden="true">
+                <div class="showcase-media">
+                  <div class="shot-frame">
+                    <div class="shot-bar">
+                      <span class="shot-dots"><i></i><i></i><i></i></span>
+                      <span class="shot-url">LamaSolve · CS Lab</span>
+                      <span class="shot-tag-mini">C++</span>
+                    </div>
+                    <div class="shot-body">
+                      <div class="shot-q">Find the largest number in a 5-integer C++ array.</div>
+                      <div class="shot-lines">
+                        <div class="shot-line font-mono">int maxVal = arr[0];</div>
+                        <div class="shot-line font-mono">for (int i = 1; i &lt; 5; i++)</div>
+                        <div class="shot-line font-mono">  if (arr[i] &gt; maxVal) maxVal = arr[i];</div>
+                      </div>
+                      <div class="shot-ans">Output: maxVal = 89 • O(N)</div>
+                    </div>
+                  </div>
+                </div>
+                <div class="showcase-footer">
+                  <div class="showcase-title-group">
+                    <h3>Computer Science Lab</h3>
+                    <span class="showcase-sub">BISE Kohat • Class 12</span>
+                  </div>
+                  <span class="showcase-pill"><span>C++ Code</span><i data-lucide="arrow-up-right"></i></span>
+                </div>
+              </article>
+
             </div>
           </div>
+
+          <button type="button" class="carousel-arrow carousel-next" id="carouselNext" aria-label="Next preview">
+            <i data-lucide="arrow-right"></i>
+          </button>
+        </div>
+
+        <div class="carousel-dots" id="carouselDots" role="tablist" aria-label="Select preview slide">
+          <button type="button" class="carousel-dot is-active" data-slide="0" role="tab" aria-selected="true" aria-label="Slide 1"></button>
+          <button type="button" class="carousel-dot" data-slide="1" role="tab" aria-selected="false" aria-label="Slide 2"></button>
+          <button type="button" class="carousel-dot" data-slide="2" role="tab" aria-selected="false" aria-label="Slide 3"></button>
+          <button type="button" class="carousel-dot" data-slide="3" role="tab" aria-selected="false" aria-label="Slide 4"></button>
+          <button type="button" class="carousel-dot" data-slide="4" role="tab" aria-selected="false" aria-label="Slide 5"></button>
         </div>
       </div>
     </section>
@@ -4444,86 +4872,84 @@
         renderFollowUp();
         refreshIcons();
       }
+      /* ---------- Showcase Carousel ---------- */
       function initDemo() {
-        renderScenario();
+        var wrap = $('#showcaseCarousel');
+        if (!wrap) return;
+        var cards = $$('.showcase-card', wrap);
+        var dots = $$('.carousel-dot', wrap);
+        var prevBtn = $('#carouselPrev');
+        var nextBtn = $('#carouselNext');
+        var total = cards.length;
+        if (!total) return;
+        var current = 0;
 
-        var tabs = $('#demoTabs');
-        if (tabs) {
-          tabs.addEventListener('keydown', function (e) {
-            if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
-            var items = $$('.demo-tab', tabs);
-            var idx = items.indexOf(document.activeElement);
-            if (idx === -1) return;
-            e.preventDefault();
-            var next = e.key === 'ArrowRight' ? (idx + 1) % items.length : (idx - 1 + items.length) % items.length;
-            items[next].focus();
-            items[next].click();
+        function update() {
+          var prevIdx = (current - 1 + total) % total;
+          var nextIdx = (current + 1) % total;
+          cards.forEach(function (card, i) {
+            card.classList.remove('is-active', 'is-prev', 'is-next');
+            if (i === current) {
+              card.classList.add('is-active');
+              card.setAttribute('aria-hidden', 'false');
+            } else if (i === prevIdx) {
+              card.classList.add('is-prev');
+              card.setAttribute('aria-hidden', 'true');
+            } else if (i === nextIdx) {
+              card.classList.add('is-next');
+              card.setAttribute('aria-hidden', 'true');
+            } else {
+              card.setAttribute('aria-hidden', 'true');
+            }
+          });
+          dots.forEach(function (dot, i) {
+            var active = i === current;
+            dot.classList.toggle('is-active', active);
+            dot.setAttribute('aria-selected', active ? 'true' : 'false');
           });
         }
 
-        $$('.tool-btn').forEach(function (btn) {
-          btn.addEventListener('click', function () {
-            var type = btn.getAttribute('data-followup');
-            activeFollowUp = activeFollowUp === type ? null : type;
-            renderFollowUp();
+        function goTo(index) {
+          current = (index + total) % total;
+          update();
+        }
+
+        if (prevBtn) prevBtn.addEventListener('click', function () { goTo(current - 1); });
+        if (nextBtn) nextBtn.addEventListener('click', function () { goTo(current + 1); });
+
+        cards.forEach(function (card, i) {
+          card.addEventListener('click', function () {
+            if (i !== current) goTo(i);
           });
         });
 
-        var copyBtn = $('#copyBtn');
-        if (copyBtn) {
-          copyBtn.addEventListener('click', function () {
-            var sc = getScenario();
-            var textToCopy = 'Question:\n' + sc.question + '\n\nSolution:\n' + sc.steps.join('\n') + '\n\nFinal Answer: ' + sc.finalAnswer;
-            function done() {
-              setCopyUI(true);
-              setTimeout(function () { setCopyUI(false); }, 2200);
+        dots.forEach(function (dot, i) {
+          dot.addEventListener('click', function () { goTo(i); });
+        });
+
+        // Keyboard arrow navigation when focused inside carousel
+        wrap.addEventListener('keydown', function (e) {
+          if (e.key === 'ArrowLeft') { e.preventDefault(); goTo(current - 1); }
+          if (e.key === 'ArrowRight') { e.preventDefault(); goTo(current + 1); }
+        });
+
+        // Touch swipe support for mobile
+        var startX = 0;
+        var viewport = $('#carouselViewport');
+        if (viewport) {
+          viewport.addEventListener('touchstart', function (e) {
+            if (e.touches && e.touches[0]) startX = e.touches[0].clientX;
+          }, { passive: true });
+          viewport.addEventListener('touchend', function (e) {
+            if (!e.changedTouches || !e.changedTouches[0]) return;
+            var diff = e.changedTouches[0].clientX - startX;
+            if (Math.abs(diff) > 45) {
+              goTo(diff < 0 ? current + 1 : current - 1);
             }
-            if (navigator.clipboard && navigator.clipboard.writeText) {
-              navigator.clipboard.writeText(textToCopy).then(done).catch(done);
-            } else {
-              done();
-            }
-          });
+          }, { passive: true });
         }
 
-        var voiceBtn = $('#voiceBtn');
-        if (voiceBtn) {
-          voiceBtn.addEventListener('click', function () {
-            if (!('speechSynthesis' in window)) return;
-            if (isPlaying) {
-              stopVoice();
-              return;
-            }
-            window.speechSynthesis.cancel();
-            var sc = getScenario();
-            var textToRead = sc.question + '. Solution steps: ' + sc.steps.join('. ') + '. Final answer: ' + sc.finalAnswer;
-            var utterance = new SpeechSynthesisUtterance(textToRead);
-            utterance.lang = sc.langCode === 'ur' ? 'ur-PK' : 'en-US';
-            utterance.onend = function () { setVoiceUI(false); };
-            utterance.onerror = function () { setVoiceUI(false); };
-            setVoiceUI(true);
-            window.speechSynthesis.speak(utterance);
-          });
-        }
-
-        var quickAsk = $('#quickAsk');
-        var quickInput = $('#quickInput');
-        if (quickAsk) {
-          quickAsk.addEventListener('submit', function (e) {
-            e.preventDefault();
-            if (quickInput && quickInput.value.trim()) {
-              quickInput.focus();
-            }
-          });
-        }
-        if (quickInput) {
-          $$('.query-chip').forEach(function (chip) {
-            chip.addEventListener('click', function () {
-              quickInput.value = chip.getAttribute('data-query') || '';
-              quickInput.focus();
-            });
-          });
-        }
+        update();
       }
 
       /* ---------- Review form ---------- */
