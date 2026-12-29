@@ -2654,6 +2654,18 @@
       background: #FFFFFF;
       box-shadow: 4px 4px 0 #486D82;
     }
+    .hero h1 .marker-navy,
+    .dark .hero h1 .marker-navy {
+      color: #FFFFFF;
+      padding: 0 0.22em;
+    }
+    .hero h1 .marker-navy::before,
+    .dark .hero h1 .marker-navy::before {
+      inset: -0.06em -0.18em -0.09em;
+      background: var(--brand-dark);
+      border: 2.5px solid rgba(255, 255, 255, 0.45);
+      box-shadow: 4px 4px 0 #486D82;
+    }
     .hero .pashto-word,
     .hero .urdu-word {
       color: #FFFFFF;
@@ -3835,7 +3847,7 @@
 
           <h1 class="hero-title reveal" id="heroTitle" style="--delay: 80ms;">
             <span class="line">Your Personalized</span>
-            <span class="line">AI Tutor</span>
+            <span class="line"><span class="marker marker-navy">AI Tutor</span></span>
             <span class="line line-3">In English, <span class="urdu-word">اردو</span> &amp; <span class="pashto-word">پښتو</span></span>
           </h1>
 
