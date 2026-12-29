@@ -3678,8 +3678,9 @@
       .carousel-next { right: 8px; }
     }
     @media (max-width: 640px) {
-      .carousel-track { height: 420px; }
-      .showcase-card { width: calc(100% - 28px); }
+      .carousel-track { height: auto; display: block; }
+      .showcase-card { width: calc(100% - 28px); margin: 0 auto; left: 0; right: 0; }
+      .showcase-card.is-active { position: relative; }
       .showcase-card.is-prev,
       .showcase-card.is-next { opacity: 0; pointer-events: none; }
       .carousel-viewport { -webkit-mask-image: none; mask-image: none; }
