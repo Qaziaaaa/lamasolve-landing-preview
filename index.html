@@ -3383,15 +3383,16 @@
       border-radius: 26px;
       overflow: hidden;
       box-shadow: 8px 8px 0 #486D82;
-      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
-                  opacity 0.45s ease,
-                  filter 0.45s ease,
-                  box-shadow 0.45s ease;
+      transition: transform 0.7s cubic-bezier(0.33, 1, 0.68, 1),
+                  opacity 0.7s cubic-bezier(0.33, 1, 0.68, 1),
+                  filter 0.7s cubic-bezier(0.33, 1, 0.68, 1),
+                  box-shadow 0.7s cubic-bezier(0.33, 1, 0.68, 1);
       transform: translateX(0) scale(0.75);
       opacity: 0;
       pointer-events: none;
       z-index: 1;
-      will-change: transform, opacity;
+      backface-visibility: hidden;
+      will-change: transform, opacity, filter;
     }
     .showcase-card.is-active {
       transform: translateX(0) scale(1);
